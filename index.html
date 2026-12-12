@@ -6081,23 +6081,27 @@
     return cleanWatermark(normalizeText(text));
   }
 
-  // The reader's parser fills the shared `chapters` list; borrow it.
-  function edParseText(text) {
-    var saved = chapters, out;
+  // The reader's parser fills the shared `chapters` list and picks its
+  // per-book rules from `currentBook.name`; borrow both, so a book splits
+  // here exactly as it does in the reader.
+  function edParseText(text, name) {
+    var saved = chapters, savedBook = currentBook, out;
     try {
+      currentBook = { name: name };
       parseChapters(text);
       out = chapters.map(function (c) { return { title: c.title || '', content: c.content || '', volume: c.volume || '' }; });
     } finally {
       chapters = saved;
+      currentBook = savedBook;
     }
     if (!out.length) out = [{ title: '正文', content: text.trim(), volume: '' }];
     return out;
   }
 
   // Markdown: "#"…"###" headings start chapters; otherwise like plain text.
-  function edParseMarkdown(text) {
+  function edParseMarkdown(text, name) {
     var parts = text.split(/^#{1,3}[ \t]+(.+)$/m);
-    if (parts.length < 3) return edParseText(text);
+    if (parts.length < 3) return edParseText(text, name);
     var out = [];
     if (parts[0].trim()) out.push({ title: '前言', content: parts[0].trim(), volume: '' });
     for (var i = 1; i < parts.length; i += 2) out.push({ title: parts[i].trim(), content: (parts[i + 1] || '').trim(), volume: '' });
@@ -6154,9 +6158,9 @@
         if (!book.chapters.length) book.chapters.push({ title: '第一章', content: '', volume: vol });
       } else {
         var text = await getText();
-        book.chapters = /\.(md|markdown)$/i.test(name) ? edParseMarkdown(text)
-          : /\.(html?|xhtml)$/i.test(name) ? edParseText(edHtmlToText(text))
-          : edParseText(text);
+        book.chapters = /\.(md|markdown)$/i.test(name) ? edParseMarkdown(text, name)
+          : /\.(html?|xhtml)$/i.test(name) ? edParseText(edHtmlToText(text), name)
+          : edParseText(text, name);
       }
       if (token !== edLoadToken) return;
       edLoadBook(book, 0);
