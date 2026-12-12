@@ -6178,7 +6178,12 @@
         if (b._localText) return b._localText;
         if (b._file) return edDecodeText(b._file);
         var cached = await getCachedBookText(b.sha);
-        return cached !== null ? cached : cleanWatermark(normalizeText(await downloadBookText(b)));
+        if (cached !== null) return cached;
+        var name = displayBookName(b.name);
+        var text = await downloadBookText(b, function (t, frac) {
+          setEdStatus('Downloading ' + name + '… ' + Math.round(frac * 100) + '%');
+        });
+        return cleanWatermark(normalizeText(text));
       },
       async function () {
         if (b._localBuffer) return b._localBuffer;
@@ -6221,6 +6226,7 @@
   }
 
   // ---- Library picker ----
+  var edLibRetry = null;
   function edRenderLibrary() {
     var q = $edLibSearch.value.trim().toLowerCase();
     var list = books.filter(function (b) {
@@ -6239,7 +6245,10 @@
     });
     $edLib.innerHTML = '';
     if (!books.length) {
-      $edLib.innerHTML = '<div class="ed-lib-more">The library is still loading (or empty here).</div>';
+      $edLib.innerHTML = '<div class="ed-lib-more">The library is still loading…</div>';
+      // Check again shortly: the shelf may still be arriving.
+      clearTimeout(edLibRetry);
+      edLibRetry = setTimeout(function () { if (!ed && !$edStart.hidden) edRenderLibrary(); }, 1000);
       return;
     }
     $edLib.appendChild(frag);
