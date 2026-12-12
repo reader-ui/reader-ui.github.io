@@ -997,6 +997,197 @@
     white-space: nowrap;
   }
 
+  /* ---------- Editor (edit a book, download EPUB / TXT) ---------- */
+  .ed-start[hidden], .ed-work[hidden] { display: none; }
+
+  .ed-or { margin: 22px 0 10px; font-size: 14px; font-weight: 600; color: var(--text-secondary); }
+
+  .ed-lib-search {
+    width: 100%;
+    height: 40px;
+    padding: 0 16px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--bg-card);
+    color: var(--text);
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+  }
+
+  .ed-lib-search:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+
+  .ed-lib {
+    margin-top: 10px;
+    max-height: 46vh;
+    overflow: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-card);
+  }
+
+  .ed-lib:empty { display: none; }
+
+  .ed-lib-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 14px;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    background: none;
+    color: var(--text);
+    font-size: 14px;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .ed-lib-item:last-child { border-bottom: 0; }
+  .ed-lib-item:hover { background: var(--accent-glow); color: var(--accent); }
+  .ed-lib-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ed-lib-tag { flex-shrink: 0; font-size: 11px; color: var(--text-secondary); }
+  .ed-lib-more { padding: 10px 14px; font-size: 12px; color: var(--text-secondary); }
+
+  .ed-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 16px;
+    margin-top: 16px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-card);
+  }
+
+  .ed-cover {
+    width: 96px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .ed-cover-img {
+    width: 96px;
+    height: 128px;
+    border-radius: 6px;
+    background: var(--border);
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: var(--text-secondary);
+    text-align: center;
+  }
+
+  .ed-cover .vw-btn { height: 28px; padding: 0 8px; font-size: 12px; justify-content: center; }
+
+  .ed-fields { flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: 10px; }
+
+  .ed-field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--text-secondary); }
+
+  .ed-field input,
+  .ed-text {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+  }
+
+  .ed-field input:focus,
+  .ed-text:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+
+  .ed-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+  .ed-cols {
+    display: grid;
+    grid-template-columns: minmax(220px, 300px) 1fr;
+    gap: 14px;
+    margin-top: 14px;
+    align-items: start;
+  }
+
+  .ed-side {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-card);
+    overflow: hidden;
+    position: sticky;
+    top: 8px;
+  }
+
+  .ed-side-tools { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px; border-bottom: 1px solid var(--border); }
+  .ed-side-tools .vw-btn { height: 30px; padding: 0 10px; font-size: 12px; }
+  .ed-side-tools .ed-lib-search { height: 32px; font-size: 13px; }
+
+  .ed-list { max-height: 64vh; overflow: auto; }
+
+  .ed-ch {
+    display: flex;
+    gap: 8px;
+    padding: 7px 12px;
+    font-size: 13px;
+    line-height: 1.45;
+    cursor: pointer;
+    border-left: 3px solid transparent;
+  }
+
+  .ed-ch:hover { background: var(--accent-glow); }
+  .ed-ch.active { border-left-color: var(--accent); background: var(--accent-glow); color: var(--accent); font-weight: 600; }
+  .ed-ch-num { flex-shrink: 0; min-width: 2.4em; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+  .ed-ch-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ed-ch-empty { flex-shrink: 0; margin-left: auto; font-size: 11px; color: var(--text-secondary); font-weight: 400; }
+
+  .ed-vol {
+    padding: 8px 12px 4px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    background: var(--bg);
+    position: sticky;
+    top: 0;
+  }
+
+  .ed-main {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-card);
+    padding: 14px;
+    min-width: 0;
+  }
+
+  .ed-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .ed-text {
+    margin-top: 10px;
+    min-height: 60vh;
+    resize: vertical;
+    line-height: 1.8;
+    font-size: 15px;
+    font-family: "Noto Serif SC", "Source Han Serif CN", "Songti SC", Georgia, serif;
+  }
+
+  .ed-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+  .ed-count { margin-left: auto; font-size: 12px; color: var(--text-secondary); }
+
+  @media (max-width: 760px) {
+    .ed-cols { grid-template-columns: 1fr; }
+    .ed-side { position: static; }
+    .ed-list { max-height: 40vh; }
+    .ed-row { grid-template-columns: 1fr; }
+    .ed-text { min-height: 50vh; }
+  }
+
   /* ---------- Local file picker ---------- */
   .local-upload { margin-top: 8px; }
 
@@ -2262,6 +2453,10 @@
         <span class="icn">&#128450;</span>
         <span class="text">Viewer</span>
       </button>
+      <button class="nav-a" data-tab="editor">
+        <span class="icn">&#9998;</span>
+        <span class="text">Editor</span>
+      </button>
     </nav>
 
     <div class="header-spacer"></div>
@@ -2347,6 +2542,75 @@
           <div class="vw-folders" id="vw-folders"></div>
           <div class="vw-gallery" id="vw-gallery"></div>
           <div class="vw-files" id="vw-files"></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-editor">
+        <div class="sec-head first">
+          <span class="icn">&#9998;</span>
+          <span class="main-title">Book Editor</span>
+          <span class="sub-title">(edits stay on this device &mdash; download the result when done)</span>
+        </div>
+
+        <div class="ed-start" id="ed-start">
+          <div class="drop-zone vw-drop" id="ed-drop">
+            Drop a book here, or click to choose
+            <small>.txt &middot; .epub &middot; .md &middot; .html</small>
+            <input type="file" id="ed-input" accept=".txt,.text,.epub,.md,.markdown,.html,.htm,.xhtml">
+          </div>
+          <div class="ed-or">&hellip;or edit a book from the library</div>
+          <input type="text" class="ed-lib-search" id="ed-lib-search" placeholder="Search the library" autocomplete="off">
+          <div class="ed-lib" id="ed-lib"></div>
+          <div class="ed-or">&hellip;or <button type="button" class="vw-btn" id="ed-new">Start a new empty book</button></div>
+        </div>
+
+        <p class="vw-status" id="ed-status" role="status" hidden></p>
+
+        <div class="ed-work" id="ed-work" hidden>
+          <div class="ed-meta">
+            <div class="ed-cover">
+              <div class="ed-cover-img" id="ed-cover-img">No cover</div>
+              <button type="button" class="vw-btn" id="ed-cover-set">Change cover</button>
+              <button type="button" class="vw-btn" id="ed-cover-del">Remove</button>
+              <input type="file" id="ed-cover-input" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+            </div>
+            <div class="ed-fields">
+              <label class="ed-field">Book title<input type="text" id="ed-title" autocomplete="off"></label>
+              <label class="ed-field">Author<input type="text" id="ed-author" autocomplete="off"></label>
+              <div class="ed-actions">
+                <button type="button" class="vw-btn primary" id="ed-dl-epub">Download EPUB</button>
+                <button type="button" class="vw-btn" id="ed-dl-txt">Download TXT</button>
+                <button type="button" class="vw-btn" id="ed-preview">Preview in reader</button>
+                <button type="button" class="vw-btn" id="ed-close">Close book</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ed-cols">
+            <div class="ed-side">
+              <div class="ed-side-tools">
+                <button type="button" class="vw-btn primary" id="ed-add" title="Add a chapter after the selected one">+ Chapter</button>
+                <button type="button" class="vw-btn" id="ed-up" title="Move up">&uarr;</button>
+                <button type="button" class="vw-btn" id="ed-down" title="Move down">&darr;</button>
+                <button type="button" class="vw-btn" id="ed-del" title="Delete chapter">Delete</button>
+                <input type="text" class="ed-lib-search" id="ed-filter" placeholder="Find chapter" autocomplete="off">
+              </div>
+              <div class="ed-list" id="ed-list"></div>
+            </div>
+            <div class="ed-main">
+              <div class="ed-row">
+                <label class="ed-field">Chapter title<input type="text" id="ed-ch-title" autocomplete="off"></label>
+                <label class="ed-field">Volume (optional)<input type="text" id="ed-ch-vol" list="ed-vols" autocomplete="off" placeholder="e.g. 第一卷 …"></label>
+                <datalist id="ed-vols"></datalist>
+              </div>
+              <textarea class="ed-text" id="ed-text" spellcheck="false" placeholder="Chapter text — one paragraph per line"></textarea>
+              <div class="ed-foot">
+                <button type="button" class="vw-btn" id="ed-split" title="Move the text after the cursor into a new chapter">Split at cursor</button>
+                <button type="button" class="vw-btn" id="ed-merge" title="Append the next chapter to this one">Merge with next</button>
+                <span class="ed-count" id="ed-count"></span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -4873,7 +5137,7 @@
 
   // ============ Tab switching (SFACG top nav) ============
   var tabBtns = document.querySelectorAll('.nav-a');
-  var tabPanels = { books: document.getElementById('tab-books'), links: document.getElementById('tab-links'), sf: document.getElementById('tab-sf'), viewer: document.getElementById('tab-viewer') };
+  var tabPanels = { books: document.getElementById('tab-books'), links: document.getElementById('tab-links'), sf: document.getElementById('tab-sf'), viewer: document.getElementById('tab-viewer'), editor: document.getElementById('tab-editor') };
   var linksLoaded = false;
   var sfLoaded = false;
 
@@ -4896,6 +5160,7 @@
         sfLoaded = true;
         loadSfBooks();
       }
+      if (target === 'editor') startEditorTab();
     });
   });
 
@@ -5718,6 +5983,644 @@
     clearVw();
     setVwStatus('');
   });
+
+  // ============ Editor tab (edit a book, download EPUB / TXT) ============
+  // A book here is { title, author, cover (data URL or null), chapters:
+  // [{ title, content, volume }] } — content is plain text, one paragraph
+  // per line, the same shape the reader itself works with. Text files go
+  // through the reader's own parseChapters(), EPUBs through parseEpub(), so
+  // what the editor shows is what the reader would show. Everything stays
+  // on this device: the working copy is kept in IndexedDB so a refresh does
+  // not lose edits, and the result is built here and downloaded.
+  var $edStart = document.getElementById('ed-start');
+  var $edWork = document.getElementById('ed-work');
+  var $edDrop = document.getElementById('ed-drop');
+  var $edInput = document.getElementById('ed-input');
+  var $edLibSearch = document.getElementById('ed-lib-search');
+  var $edLib = document.getElementById('ed-lib');
+  var $edStatus = document.getElementById('ed-status');
+  var $edTitle = document.getElementById('ed-title');
+  var $edAuthor = document.getElementById('ed-author');
+  var $edCoverImg = document.getElementById('ed-cover-img');
+  var $edCoverInput = document.getElementById('ed-cover-input');
+  var $edList = document.getElementById('ed-list');
+  var $edFilter = document.getElementById('ed-filter');
+  var $edChTitle = document.getElementById('ed-ch-title');
+  var $edChVol = document.getElementById('ed-ch-vol');
+  var $edVols = document.getElementById('ed-vols');
+  var $edText = document.getElementById('ed-text');
+  var $edCount = document.getElementById('ed-count');
+  var $edClose = document.getElementById('ed-close');
+
+  var ed = null;        // the book being edited
+  var edSel = 0;        // selected chapter index
+  var edUndo = null;    // last deleted / merged state, for one-step undo
+  var edLoadToken = 0;
+  var edStarted = false;
+
+  function setEdStatus(msg, isError, undoLabel) {
+    $edStatus.textContent = msg || '';
+    $edStatus.classList.toggle('error', !!isError);
+    $edStatus.hidden = !msg;
+    if (msg && undoLabel) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'vw-btn';
+      b.style.marginLeft = '10px';
+      b.textContent = undoLabel;
+      b.addEventListener('click', edDoUndo);
+      $edStatus.appendChild(b);
+    }
+  }
+
+  // ---- Working copy in IndexedDB (localStorage is too small for books) ----
+  var ED_DB = 'reader-editor';
+  var edDbPromise = null;
+  function edDb() {
+    if (!edDbPromise) {
+      edDbPromise = new Promise(function (resolve, reject) {
+        var req = indexedDB.open(ED_DB, 1);
+        req.onupgradeneeded = function () { req.result.createObjectStore('draft'); };
+        req.onsuccess = function () { resolve(req.result); };
+        req.onerror = function () { reject(req.error); };
+      });
+    }
+    return edDbPromise;
+  }
+
+  function edDbDo(mode, fn) {
+    return edDb().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        var tx = db.transaction('draft', mode);
+        var req = fn(tx.objectStore('draft'));
+        tx.oncomplete = function () { resolve(req && req.result); };
+        tx.onerror = function () { reject(tx.error); };
+      });
+    });
+  }
+
+  var edSaveTimer = null;
+  function edSaveSoon() {
+    clearTimeout(edSaveTimer);
+    edSaveTimer = setTimeout(edSaveNow, 700);
+  }
+
+  function edSaveNow() {
+    clearTimeout(edSaveTimer);
+    if (!ed) return;
+    edDbDo('readwrite', function (s) { return s.put({ book: ed, sel: edSel, saved: Date.now() }, 'current'); })
+      .catch(function () { setEdStatus('Could not save the working copy on this device — download your work to keep it.', true); });
+  }
+
+  // ---- Opening a book ----
+  async function edDecodeText(file) {
+    var buf = await file.arrayBuffer();
+    var text;
+    try { text = new TextDecoder('utf-8', { fatal: true }).decode(buf); }
+    catch (e) { text = new TextDecoder('gb18030').decode(buf); }
+    return cleanWatermark(normalizeText(text));
+  }
+
+  // The reader's parser fills the shared `chapters` list; borrow it.
+  function edParseText(text) {
+    var saved = chapters, out;
+    try {
+      parseChapters(text);
+      out = chapters.map(function (c) { return { title: c.title || '', content: c.content || '', volume: c.volume || '' }; });
+    } finally {
+      chapters = saved;
+    }
+    if (!out.length) out = [{ title: '正文', content: text.trim(), volume: '' }];
+    return out;
+  }
+
+  // Markdown: "#"…"###" headings start chapters; otherwise like plain text.
+  function edParseMarkdown(text) {
+    var parts = text.split(/^#{1,3}[ \t]+(.+)$/m);
+    if (parts.length < 3) return edParseText(text);
+    var out = [];
+    if (parts[0].trim()) out.push({ title: '前言', content: parts[0].trim(), volume: '' });
+    for (var i = 1; i < parts.length; i += 2) out.push({ title: parts[i].trim(), content: (parts[i + 1] || '').trim(), volume: '' });
+    return out;
+  }
+
+  function edHtmlToText(html) {
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    doc.querySelectorAll('script,style').forEach(function (n) { n.remove(); });
+    doc.querySelectorAll('br').forEach(function (n) { n.replaceWith('\n'); });
+    doc.querySelectorAll('p,div,h1,h2,h3,h4,h5,h6,li,section,article').forEach(function (n) { n.append('\n'); });
+    return normalizeText(doc.body ? doc.body.textContent : '').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n');
+  }
+
+  async function edEpubMeta(buf) {
+    await ensureJSZip();
+    var zip = await JSZip.loadAsync(buf);
+    var c = zip.file('META-INF/container.xml');
+    var path = c && ((await c.async('string')).match(/<rootfile[^>]+full-path=["']([^"']+)["']/) || [])[1];
+    var opf = path && zip.file(path) ? await zip.file(path).async('string') : '';
+    function tag(name) {
+      var m = opf.match(new RegExp('<dc:' + name + '[^>]*>([\\s\\S]*?)</dc:' + name + '>', 'i'));
+      if (!m) return '';
+      var t = document.createElement('textarea');
+      t.innerHTML = m[1].replace(/<[^>]+>/g, '');
+      return t.value.trim();
+    }
+    return { title: tag('title'), author: tag('creator') };
+  }
+
+  async function edOpenSource(name, getText, getBuffer) {
+    var token = ++edLoadToken;
+    setEdStatus('Opening ' + displayBookName(name) + '…');
+    try {
+      var book = { title: displayBookName(name), author: '', cover: null, chapters: [] };
+      if (/\.epub$/i.test(name)) {
+        var buf = await getBuffer();
+        var parsed = await parseEpub(buf.slice(0));
+        var meta = await edEpubMeta(buf.slice(0));
+        if (meta.title) book.title = meta.title;
+        book.author = meta.author;
+        try { book.cover = await extractEpubCoverDataUrl(buf.slice(0)); } catch (e) {}
+        var vol = '';
+        parsed.forEach(function (c) {
+          // parseEpub keeps each chapter's own heading as its first line.
+          var body = c.content;
+          var nl = body.indexOf('\n');
+          if ((nl < 0 ? body : body.slice(0, nl)).trim() === c.title) body = nl < 0 ? '' : body.slice(nl + 1).trim();
+          // A page holding only a volume title ("第一卷 …") starts a volume
+          // rather than being a chapter — the export recreates the page.
+          if (!body && /^第[零〇一二三四五六七八九十百千两0-9]+[卷部]/.test(c.title)) { vol = c.title; return; }
+          book.chapters.push({ title: c.title, content: body, volume: vol });
+        });
+        if (!book.chapters.length) book.chapters.push({ title: '第一章', content: '', volume: vol });
+      } else {
+        var text = await getText();
+        book.chapters = /\.(md|markdown)$/i.test(name) ? edParseMarkdown(text)
+          : /\.(html?|xhtml)$/i.test(name) ? edParseText(edHtmlToText(text))
+          : edParseText(text);
+      }
+      if (token !== edLoadToken) return;
+      edLoadBook(book, 0);
+      setEdStatus('Opened ' + book.title + ' — ' + book.chapters.length + ' chapters. Changes are saved on this device as you type.');
+    } catch (e) {
+      if (token === edLoadToken) setEdStatus('Could not open ' + name + ': ' + (e && e.message || e), true);
+    }
+  }
+
+  function edOpenFile(file) {
+    edOpenSource(file.name,
+      function () { return edDecodeText(file); },
+      function () { return file.arrayBuffer(); });
+  }
+
+  function edOpenLibraryBook(b) {
+    edOpenSource(b.name,
+      async function () {
+        if (b._localText) return b._localText;
+        if (b._file) return edDecodeText(b._file);
+        var cached = await getCachedBookText(b.sha);
+        return cached !== null ? cached : cleanWatermark(normalizeText(await downloadBookText(b)));
+      },
+      async function () {
+        if (b._localBuffer) return b._localBuffer;
+        if (b._file) return b._file.arrayBuffer();
+        return (await fetchRepoFile(b)).arrayBuffer();
+      });
+  }
+
+  function edNewBook() {
+    edLoadBook({ title: '新书', author: '', cover: null, chapters: [{ title: '第一章', content: '', volume: '' }] }, 0);
+    setEdStatus('');
+    $edTitle.focus();
+    $edTitle.select();
+  }
+
+  function edLoadBook(book, sel) {
+    ed = book;
+    edSel = Math.max(0, Math.min(sel || 0, ed.chapters.length - 1));
+    edUndo = null;
+    $edStart.hidden = true;
+    $edWork.hidden = false;
+    $edTitle.value = ed.title;
+    $edAuthor.value = ed.author;
+    $edFilter.value = '';
+    edShowCover();
+    edRenderList();
+    edShowChapter();
+    edSaveNow();
+  }
+
+  function edCloseBook() {
+    ed = null;
+    edUndo = null;
+    clearTimeout(edSaveTimer);
+    edDbDo('readwrite', function (s) { return s.delete('current'); }).catch(function () {});
+    $edWork.hidden = true;
+    $edStart.hidden = false;
+    setEdStatus('');
+    edRenderLibrary();
+  }
+
+  // ---- Library picker ----
+  function edRenderLibrary() {
+    var q = $edLibSearch.value.trim().toLowerCase();
+    var list = books.filter(function (b) {
+      return !q || b.name.toLowerCase().indexOf(q) >= 0 || (b._category || '').toLowerCase().indexOf(q) >= 0;
+    });
+    var shown = list.slice(0, 60);
+    var frag = document.createDocumentFragment();
+    shown.forEach(function (b) {
+      var item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'ed-lib-item';
+      item.innerHTML = '<span class="ed-lib-name">' + escapeHtml(displayBookName(b.name)) + '</span>' +
+        '<span class="ed-lib-tag">' + escapeHtml((b._category ? b._category + ' · ' : '') + (/\.epub$/i.test(b.name) ? 'EPUB' : 'TXT')) + '</span>';
+      item.addEventListener('click', function () { edOpenLibraryBook(b); });
+      frag.appendChild(item);
+    });
+    $edLib.innerHTML = '';
+    if (!books.length) {
+      $edLib.innerHTML = '<div class="ed-lib-more">The library is still loading (or empty here).</div>';
+      return;
+    }
+    $edLib.appendChild(frag);
+    if (list.length > shown.length) {
+      var more = document.createElement('div');
+      more.className = 'ed-lib-more';
+      more.textContent = (list.length - shown.length) + ' more — type to narrow the list';
+      $edLib.appendChild(more);
+    }
+    if (!list.length) $edLib.innerHTML = '<div class="ed-lib-more">No book matches.</div>';
+  }
+
+  // ---- Chapter list and editing ----
+  function edRenderList() {
+    var q = $edFilter.value.trim().toLowerCase();
+    var frag = document.createDocumentFragment();
+    var lastVol = null, vols = [];
+    ed.chapters.forEach(function (c, i) {
+      if (c.volume && vols.indexOf(c.volume) < 0) vols.push(c.volume);
+      if (q && c.title.toLowerCase().indexOf(q) < 0) return;
+      if (!q && c.volume !== lastVol && c.volume) {
+        var v = document.createElement('div');
+        v.className = 'ed-vol';
+        v.textContent = c.volume;
+        frag.appendChild(v);
+      }
+      lastVol = c.volume;
+      var row = document.createElement('div');
+      row.className = 'ed-ch' + (i === edSel ? ' active' : '');
+      row.dataset.i = i;
+      row.innerHTML = '<span class="ed-ch-num">' + (i + 1) + '</span>' +
+        '<span class="ed-ch-title">' + escapeHtml(c.title || '(untitled)') + '</span>' +
+        (c.content.trim() ? '' : '<span class="ed-ch-empty">empty</span>');
+      frag.appendChild(row);
+    });
+    $edList.innerHTML = '';
+    $edList.appendChild(frag);
+    $edVols.innerHTML = vols.map(function (v) { return '<option value="' + escapeHtml(v) + '">'; }).join('');
+  }
+
+  function edScrollToSel() {
+    var row = $edList.querySelector('.ed-ch.active');
+    if (row) row.scrollIntoView({ block: 'nearest' });
+  }
+
+  function edShowChapter() {
+    var c = ed.chapters[edSel];
+    $edChTitle.value = c.title;
+    $edChVol.value = c.volume;
+    $edText.value = c.content;
+    $edText.scrollTop = 0;
+    edCountChars();
+    edScrollToSel();
+  }
+
+  function edCountChars() {
+    var c = ed.chapters[edSel];
+    $edCount.textContent = 'Chapter ' + (edSel + 1) + ' of ' + ed.chapters.length + ' · ' + c.content.replace(/\s/g, '').length.toLocaleString() + ' characters';
+  }
+
+  function edSelect(i) {
+    edSel = Math.max(0, Math.min(i, ed.chapters.length - 1));
+    var rows = $edList.querySelectorAll('.ed-ch');
+    for (var k = 0; k < rows.length; k++) rows[k].classList.toggle('active', +rows[k].dataset.i === edSel);
+    edShowChapter();
+    edSaveSoon();
+  }
+
+  function edSnapshot(label) {
+    edUndo = { chapters: ed.chapters.map(function (c) { return { title: c.title, content: c.content, volume: c.volume }; }), sel: edSel, label: label };
+  }
+
+  function edDoUndo() {
+    if (!edUndo || !ed) return;
+    ed.chapters = edUndo.chapters;
+    edSel = edUndo.sel;
+    edUndo = null;
+    edRenderList();
+    edShowChapter();
+    edSaveNow();
+    setEdStatus('Undone.');
+  }
+
+  function edInsertAfter(chapter) {
+    ed.chapters.splice(edSel + 1, 0, chapter);
+    edSel++;
+    edRenderList();
+    edShowChapter();
+    edSaveNow();
+  }
+
+  function edMove(d) {
+    var j = edSel + d;
+    if (j < 0 || j >= ed.chapters.length) return;
+    var t = ed.chapters[edSel];
+    ed.chapters[edSel] = ed.chapters[j];
+    ed.chapters[j] = t;
+    edSel = j;
+    edRenderList();
+    edShowChapter();
+    edSaveSoon();
+  }
+
+  function edDelete() {
+    var c = ed.chapters[edSel];
+    edSnapshot();
+    if (ed.chapters.length === 1) {
+      ed.chapters[0] = { title: '第一章', content: '', volume: '' };
+    } else {
+      ed.chapters.splice(edSel, 1);
+      edSel = Math.min(edSel, ed.chapters.length - 1);
+    }
+    edRenderList();
+    edShowChapter();
+    edSaveNow();
+    setEdStatus('Deleted “' + (c.title || 'untitled') + '”.', false, 'Undo');
+  }
+
+  function edSplit() {
+    var c = ed.chapters[edSel];
+    var at = $edText.selectionStart;
+    var before = c.content.slice(0, at).replace(/\s+$/, '');
+    var after = c.content.slice(at).replace(/^\s+/, '');
+    if (!after) { setEdStatus('Put the cursor where the new chapter should start.', true); return; }
+    edSnapshot();
+    c.content = before;
+    edInsertAfter({ title: '新章节', content: after, volume: c.volume });
+    setEdStatus('Split into two chapters — name the new one above.', false, 'Undo');
+    $edChTitle.focus();
+    $edChTitle.select();
+  }
+
+  function edMerge() {
+    if (edSel >= ed.chapters.length - 1) { setEdStatus('This is the last chapter — nothing to merge.', true); return; }
+    edSnapshot();
+    var c = ed.chapters[edSel], next = ed.chapters[edSel + 1];
+    c.content = [c.content.trim(), next.content.trim()].filter(Boolean).join('\n\n');
+    ed.chapters.splice(edSel + 1, 1);
+    edRenderList();
+    edShowChapter();
+    edSaveNow();
+    setEdStatus('Merged “' + (next.title || 'untitled') + '” into this chapter.', false, 'Undo');
+  }
+
+  // ---- Cover ----
+  function edShowCover() {
+    $edCoverImg.style.backgroundImage = ed.cover ? 'url("' + ed.cover + '")' : '';
+    $edCoverImg.textContent = ed.cover ? '' : 'No cover';
+  }
+
+  // ---- Output ----
+  function edXml(s) {
+    return String(s)
+      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g, '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function edFileName(ext) {
+    return ((ed.title || 'book').replace(/[\\/:*?"<>|\u0000-\u001F]/g, '_').trim() || 'book') + ext;
+  }
+
+  function edXhtml(title, body) {
+    return '<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE html>\n' +
+      '<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="zh-CN" xml:lang="zh-CN">\n' +
+      '<head><meta charset="utf-8"/><title>' + edXml(title) + '</title><link rel="stylesheet" type="text/css" href="style.css"/></head>\n' +
+      '<body>\n' + body + '\n</body>\n</html>\n';
+  }
+
+  // One XHTML file per chapter (the reader makes one chapter per spine
+  // item), a title page wherever the volume changes, a nested table of
+  // contents, and the cover as cover-image metadata only — a cover page
+  // would show as a blank first chapter in readers that list every page.
+  async function edBuildEpub() {
+    await ensureJSZip();
+    var zip = new JSZip();
+    zip.file('mimetype', 'application/epub+zip', { compression: 'STORE' });
+    zip.file('META-INF/container.xml', '<?xml version="1.0" encoding="utf-8"?>\n' +
+      '<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container">\n' +
+      '<rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles>\n</container>\n');
+    var title = ed.title.trim() || 'Untitled';
+    var id = 'urn:uuid:' + (window.crypto && crypto.randomUUID ? crypto.randomUUID() : String(Date.now()));
+    var items = [], spine = [], nav = [], n = 0, vol = null, volEntry = null;
+
+    function page(t, body) {
+      n++;
+      var fid = 'c' + String(n).padStart(4, '0');
+      zip.file('OEBPS/' + fid + '.xhtml', edXhtml(t, body));
+      items.push('<item id="' + fid + '" href="' + fid + '.xhtml" media-type="application/xhtml+xml"/>');
+      spine.push('<itemref idref="' + fid + '"/>');
+      return { title: t, href: fid + '.xhtml', kids: [] };
+    }
+
+    ed.chapters.forEach(function (c) {
+      var v = (c.volume || '').trim();
+      if (v !== vol) {
+        vol = v;
+        volEntry = v ? page(v, '<h1 class="vol">' + edXml(v) + '</h1>') : null;
+        if (volEntry) nav.push(volEntry);
+      }
+      var t = c.title.trim() || 'Untitled';
+      var paras = c.content.split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
+      var entry = page(t, '<h1>' + edXml(t) + '</h1>\n' + paras.map(function (p) { return '<p>' + edXml(p) + '</p>'; }).join('\n'));
+      (volEntry ? volEntry.kids : nav).push(entry);
+    });
+
+    function navOl(list) {
+      return '<ol>\n' + list.map(function (e) {
+        return '<li><a href="' + e.href + '">' + edXml(e.title) + '</a>' + (e.kids.length ? navOl(e.kids) : '') + '</li>';
+      }).join('\n') + '\n</ol>';
+    }
+    zip.file('OEBPS/nav.xhtml', '<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE html>\n' +
+      '<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="zh-CN" xml:lang="zh-CN">\n' +
+      '<head><meta charset="utf-8"/><title>目录</title></head>\n<body>\n<nav epub:type="toc" id="toc"><h1>目录</h1>\n' +
+      navOl(nav) + '\n</nav>\n</body>\n</html>\n');
+
+    var order = 0;
+    function ncxPoints(list) {
+      return list.map(function (e) {
+        order++;
+        return '<navPoint id="np' + order + '" playOrder="' + order + '"><navLabel><text>' + edXml(e.title) +
+          '</text></navLabel><content src="' + e.href + '"/>' + ncxPoints(e.kids) + '</navPoint>';
+      }).join('');
+    }
+    zip.file('OEBPS/toc.ncx', '<?xml version="1.0" encoding="utf-8"?>\n<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1">\n' +
+      '<head><meta name="dtb:uid" content="' + id + '"/></head>\n<docTitle><text>' + edXml(title) + '</text></docTitle>\n' +
+      '<navMap>' + ncxPoints(nav) + '</navMap>\n</ncx>\n');
+
+    zip.file('OEBPS/style.css', 'body { margin: 0 5%; line-height: 1.8; }\n' +
+      'h1 { font-size: 1.4em; text-align: center; margin: 2em 0 1.5em; }\nh1.vol { font-size: 1.8em; margin-top: 30%; }\n' +
+      'p { text-indent: 2em; margin: 0 0 0.6em; }\n');
+
+    var coverItem = '', coverMeta = '';
+    var cm = ed.cover && /^data:(image\/(jpeg|png|webp|gif));base64,(.+)$/.exec(ed.cover);
+    if (cm) {
+      var ext = cm[2] === 'jpeg' ? 'jpg' : cm[2];
+      zip.file('OEBPS/cover.' + ext, cm[3], { base64: true });
+      coverItem = '<item id="cover-img" href="cover.' + ext + '" media-type="' + cm[1] + '" properties="cover-image"/>\n';
+      coverMeta = '<meta name="cover" content="cover-img"/>\n';
+    }
+
+    zip.file('OEBPS/content.opf', '<?xml version="1.0" encoding="utf-8"?>\n' +
+      '<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bookid" xml:lang="zh-CN">\n' +
+      '<metadata xmlns:dc="http://purl.org/dc/elements/1.1/">\n' +
+      '<dc:identifier id="bookid">' + id + '</dc:identifier>\n<dc:title>' + edXml(title) + '</dc:title>\n' +
+      '<dc:creator>' + edXml(ed.author.trim()) + '</dc:creator>\n<dc:language>zh-CN</dc:language>\n' +
+      '<meta property="dcterms:modified">' + new Date().toISOString().replace(/\.\d+Z$/, 'Z') + '</meta>\n' + coverMeta +
+      '</metadata>\n<manifest>\n' + coverItem +
+      '<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>\n' +
+      '<item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/>\n' +
+      '<item id="css" href="style.css" media-type="text/css"/>\n' + items.join('\n') +
+      '\n</manifest>\n<spine toc="ncx">\n' + spine.join('\n') + '\n</spine>\n</package>\n');
+
+    return zip.generateAsync({ type: 'blob', mimeType: 'application/epub+zip', compression: 'DEFLATE' });
+  }
+
+  // Plain text the reader's own parser reads back: volume and chapter
+  // headings on their own lines, a blank line between paragraphs' blocks.
+  function edBuildTxt() {
+    var out = [], vol = null;
+    ed.chapters.forEach(function (c) {
+      var v = (c.volume || '').trim();
+      if (v && v !== vol) out.push(v, '');
+      vol = v;
+      out.push(c.title.trim() || 'Untitled', '');
+      if (c.content.trim()) out.push(c.content.trim(), '');
+    });
+    return new Blob([out.join('\n')], { type: 'text/plain;charset=utf-8' });
+  }
+
+  function edDownload(blob, name) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
+  }
+
+  // ---- Wiring ----
+  function startEditorTab() {
+    if (edStarted) { if (!ed) edRenderLibrary(); return; }
+    edStarted = true;
+    edRenderLibrary();
+    edDbDo('readonly', function (s) { return s.get('current'); }).then(function (draft) {
+      if (draft && draft.book && !ed) {
+        edLoadBook(draft.book, draft.sel);
+        setEdStatus('Restored your unfinished edit of ' + draft.book.title + ' (last saved ' + new Date(draft.saved).toLocaleString() + ').');
+      }
+    }).catch(function () {});
+  }
+
+  $edDrop.addEventListener('click', function () { $edInput.click(); });
+  $edInput.addEventListener('change', function () {
+    if (this.files[0]) edOpenFile(this.files[0]);
+    this.value = '';
+  });
+  $edDrop.addEventListener('dragover', function (e) { e.preventDefault(); this.classList.add('drag-over'); });
+  $edDrop.addEventListener('dragleave', function () { this.classList.remove('drag-over'); });
+  $edDrop.addEventListener('drop', function (e) {
+    e.preventDefault();
+    this.classList.remove('drag-over');
+    if (e.dataTransfer.files[0]) edOpenFile(e.dataTransfer.files[0]);
+  });
+  $edLibSearch.addEventListener('input', edRenderLibrary);
+  document.getElementById('ed-new').addEventListener('click', edNewBook);
+
+  $edTitle.addEventListener('input', function () { ed.title = this.value; edSaveSoon(); });
+  $edAuthor.addEventListener('input', function () { ed.author = this.value; edSaveSoon(); });
+  document.getElementById('ed-cover-set').addEventListener('click', function () { $edCoverInput.click(); });
+  $edCoverInput.addEventListener('change', function () {
+    var f = this.files[0];
+    this.value = '';
+    if (!f) return;
+    var r = new FileReader();
+    r.onload = function () { ed.cover = r.result; edShowCover(); edSaveNow(); };
+    r.readAsDataURL(f);
+  });
+  document.getElementById('ed-cover-del').addEventListener('click', function () { ed.cover = null; edShowCover(); edSaveNow(); });
+
+  $edList.addEventListener('click', function (e) {
+    var row = e.target.closest('.ed-ch');
+    if (row) edSelect(+row.dataset.i);
+  });
+  $edFilter.addEventListener('input', edRenderList);
+  document.getElementById('ed-add').addEventListener('click', function () {
+    edInsertAfter({ title: '新章节', content: '', volume: ed.chapters[edSel].volume });
+    $edChTitle.focus();
+    $edChTitle.select();
+  });
+  document.getElementById('ed-up').addEventListener('click', function () { edMove(-1); });
+  document.getElementById('ed-down').addEventListener('click', function () { edMove(1); });
+  document.getElementById('ed-del').addEventListener('click', edDelete);
+  document.getElementById('ed-split').addEventListener('click', edSplit);
+  document.getElementById('ed-merge').addEventListener('click', edMerge);
+
+  $edChTitle.addEventListener('input', function () {
+    ed.chapters[edSel].title = this.value;
+    var row = $edList.querySelector('.ed-ch.active .ed-ch-title');
+    if (row) row.textContent = this.value || '(untitled)';
+    edSaveSoon();
+  });
+  $edChVol.addEventListener('change', function () {
+    ed.chapters[edSel].volume = this.value.trim();
+    edRenderList();
+    edSaveSoon();
+  });
+  $edText.addEventListener('input', function () {
+    var c = ed.chapters[edSel], wasEmpty = !c.content.trim();
+    c.content = this.value;
+    if (wasEmpty !== !c.content.trim()) edRenderList();
+    edCountChars();
+    edSaveSoon();
+  });
+
+  document.getElementById('ed-dl-epub').addEventListener('click', async function () {
+    setEdStatus('Building the EPUB…');
+    try { edDownload(await edBuildEpub(), edFileName('.epub')); setEdStatus('Downloaded ' + edFileName('.epub') + '.'); }
+    catch (e) { setEdStatus('Could not build the EPUB: ' + (e && e.message || e), true); }
+  });
+  document.getElementById('ed-dl-txt').addEventListener('click', function () {
+    edDownload(edBuildTxt(), edFileName('.txt'));
+    setEdStatus('Downloaded ' + edFileName('.txt') + '.');
+  });
+  document.getElementById('ed-preview').addEventListener('click', async function () {
+    try {
+      var buf = await (await edBuildEpub()).arrayBuffer();
+      edSaveNow();
+      openBook({ name: edFileName('.epub'), _localBuffer: buf });
+    } catch (e) { setEdStatus('Could not build the preview: ' + (e && e.message || e), true); }
+  });
+
+  // Closing drops the working copy: ask for a second click first.
+  var edCloseArmed = null;
+  $edClose.addEventListener('click', function () {
+    if (edCloseArmed) { clearTimeout(edCloseArmed); edCloseArmed = null; $edClose.textContent = 'Close book'; edCloseBook(); return; }
+    $edClose.textContent = 'Click again to close — download first to keep changes';
+    edCloseArmed = setTimeout(function () { edCloseArmed = null; $edClose.textContent = 'Close book'; }, 4000);
+  });
+
+  window.addEventListener('pagehide', edSaveNow);
 
   // ============ Reading settings (typeface, line height) ============
   var fontFamily = localStorage.getItem('reader-font') || 'serif';
