@@ -1,0 +1,187 @@
+Twin City Ride 雙城漫遊
+Geography, artwork and data credits
+
+Cities and streets
+© OpenStreetMap contributors. Open Database License 1.0.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+Taiwan extract by Geofabrik, 1 December 2026.
+https://download.geofabrik.de/asia/taiwan.html
+Vector tiles from OpenFreeMap and OpenMapTiles.
+https://openfreemap.org/   https://openmaptiles.org/
+
+Local roads, estimated grade profiles, directions, transit, buildings,
+businesses, selected parking and bridge geometry are adapted from map data.
+The OSM-derived database is available under ODbL 1.0. The packed local data
+and indexes accompany the game. Refresh scripts are in the source checkout.
+Building finishes, vehicles and street activity are illustrations. Lane
+access and grades are simplified for play. Do not use for navigation.
+
+Taiwan government open data under the Open Government Data License 1.0
+https://data.gov.tw/en/license
+Ministry of the Interior, Taiwan. Heights estimated using paired 2026
+20 m digital surface and terrain grids for Taipei and New Taipei.
+The local relief layer resamples terrain heights and flattens roads and structures.
+https://data.gov.tw/dataset/178728
+https://data.gov.tw/dataset/178729
+Taipei City Construction Management Office, building permit outlines and
+floor counts, October 2026. Selected by overlap and surface-height comparisons.
+https://data.gov.tw/dataset/151936
+https://data.taipei/dataset/detail?id=af067fb6-9e47-4f4c-a484-e72eba161319
+Taipei City Department of Urban Development, detailed zoning plan, April 2026.
+Used to estimate street widths and as a style hint for buildings missing use tags.
+https://data.taipei/dataset/detail?id=3bab0a01-7936-4218-8cb5-f74dfcb43dda
+New Taipei City, Department of Urban and Rural Development, urban planning
+land-use zones. Road reservations help estimate missing carriageway widths.
+https://data.ntpc.gov.tw/datasets/fe26e0a5-54c2-4876-bbc7-150243c048f5
+Taipei Parks and Street Lights Office, street and park tree observations.
+https://data.taipei/dataset/detail?id=7a49d00c-a5ff-4a6b-be9e-aaa6dc1ff7e8
+New Taipei City Agriculture Department, tree totals by street.
+https://data.ntpc.gov.tw/datasets/57f99afb-94e2-4e67-9de7-961f5e9a9e18
+Taipei Parking Management Office, marked spaces.
+https://data.taipei/dataset/detail?id=5a911ea5-1694-4301-808e-e1780d971611
+Taipei City Traffic Engineering Office, signal locations.
+https://data.taipei/dataset/detail?id=4a599738-6550-448a-9a78-03b26c67e249
+
+Taipei City Traffic Engineering Office, painted walkway GIS, 30 October
+2026, and crosswalk GIS legend. Selected at-grade polygons are simplified
+to four corners. The location of a pedestrian stripe is approximate.
+https://data.taipei/dataset/detail?id=d647b3af-4bbd-4e8f-b420-8f6c1bc1b597
+https://data.taipei/dataset/detail?id=4d6bd0c6-9f56-408b-bb96-ac41134a95d5
+Taipei City Traffic Engineering Office, vehicle detector locations and
+reported lane counts (November 2026), and 2023 intersection observations.
+https://data.taipei/dataset/detail?id=47cb9090-e1c9-4b1d-b299-b11c375c5ee2
+https://data.taipei/dataset/detail?id=78ad408c-5aeb-417d-9963-156c7c63d82b
+Taipei City traffic sections, published lengths and endpoints used
+as an independent check on the map geometry.
+https://data.taipei/dataset/detail?id=e3aa9aa3-6e77-4537-8b7a-4a41908b2089
+Taipei City Traffic Engineering Office, 2025 intersection traffic survey,
+basic data worksheets in the September 2026 update, and the city register
+of dedicated bus lanes. Arm counts describe incoming traffic only.
+https://bote.gov.taipei/cp.aspx?n=E0C93DC334AE8028
+https://bote.gov.taipei/cp.aspx?n=0B0B9EEA6E89B04C
+https://bote.gov.taipei/cp.aspx?n=8FC866F8D920A808
+Taipei City Traffic Engineering Office, Gongguan approach layout, p. 34,
+and the subsequent northbound variable turn lane notice.
+https://www-ws.gov.taipei/001/Upload/456/relfile/10162/9464536/ba5576f0-cb95-48a0-b3cf-20149c62382b.pdf#page=34
+https://bote.gov.taipei/News_Content.aspx?n=512804BC5B3D57B0&s=EAB79317F08C2964
+Freeway Bureau, MOTC, and Highway Bureau, MOTC (交通部公路局).
+Lane observations matched to main carriageways, December 2026.
+https://data.gov.tw/dataset/37661
+https://thbapp.thb.gov.tw/opendata/
+https://thbapp.thb.gov.tw/opendata/vd/info/VDList.xml
+Freeway Bureau, MOTC. Interchange locations, route numbers and
+directional branches. The game derives its own travel distances and
+models the Taishan–Linkou double deck using the published arrangement
+of the two carriageways and shared cantilever piers. Road elevations,
+tapers, clearances and the dimensions of individual piers are estimates.
+https://data.gov.tw/dataset/166496
+https://www.freeway.gov.tw/Publish.aspx?cnid=1906&p=4617
+https://www.freeway.gov.tw/Publish.aspx?cnid=1906&p=4622
+https://www.freeway.gov.tw/Upload/Html/20141024101/page03.html
+https://www.freeway.gov.tw/Publish.aspx?cnid=3013&p=8921
+Highway Bureau, MOTC (交通部公路局), 2025 traffic volume yearbook, North
+District station surveys. Individual lane widths apply at the observed
+station. Nearby road sections use estimates aligned with OSM mileposts.
+https://www.thb.gov.tw/News_Content.aspx?n=273&s=291600
+https://data.gov.tw/dataset/46754
+https://data.gov.tw/dataset/7040
+Taipei road surface work areas, road planning widths, and no-parking lines.
+Widths derived from these sources are estimates.
+https://data.taipei/dataset/detail?id=98b1b6a8-a092-423c-aab0-7dcb981d2a58
+https://data.taipei/dataset/detail?id=068be2c7-eea1-4303-91f8-fbf50c9b2aec
+https://data.taipei/dataset/detail?id=a9c282c5-3a43-41ed-badc-f9c1bdf1cc34
+Taipei City tunnel and bridge inventories.
+https://data.taipei/dataset/detail?id=c493d546-420c-49f2-b992-af058252f293
+https://data.taipei/dataset/detail?id=866a9982-0a63-421f-b120-9144fc6ce732
+Bridge support spacing is an estimate based on the registered number of spans.
+https://bridge.nco.taipei/bms2/guest/Bridge/inventory.aspx?vid=28846
+New Taipei City, Jinhe Section 797 renewal plan, p. 12. East-west Zhongzheng
+Road in Zhonghe, ground lane count and separated roadways near Yuantong Road.
+https://www.uro.ntpc.gov.tw/Uploads/%E5%8A%83%E5%AE%9A%E6%96%B0%E5%8C%97%E5%B8%82%E4%B8%AD%E5%92%8C%E5%8D%80%E9%8C%A6%E5%92%8C%E6%AE%B5797%E5%9C%B0%E8%99%9F1%E7%AD%86%E5%9C%9F%E5%9C%B0%E6%9B%B4%E6%96%B0%E5%9C%B0%E5%8D%80.pdf#page=12
+New Taipei City bridge inventory, including span lengths and approach points.
+https://data.ntpc.gov.tw/datasets/38061b5c-165e-48bf-baec-158dbd5b2c52
+Taipei Nangang Exhibition Center, Hall 1 floor plan. The game uses
+an original model with estimated ramp and loading court elevations.
+https://www.tainex.com.tw/venue/showgrounds/1/4
+Taipei Public Works Department and New Taipei City, Fuhe Bridge layout.
+https://pwd.gov.taipei/News_Content.aspx?n=DAB4119B15690120&s=0E0FA5EDCCDB14A8&sms=47D2B47B3DA0736F
+https://www.ntpc.gov.tw/ch/home.jsp?dataserno=202404180054&id=28
+Taipei and New Taipei fire departments, narrow alley registers.
+https://data.taipei/dataset/detail?id=95c2eed3-8253-4dce-bf8e-1d6a01517514
+https://data.ntpc.gov.tw/datasets/5e5bd1b4-b5fd-406b-84c4-ae2d70d2ba71
+
+Additional cross-section references
+Taiwan road marking dimensions, articles 182, 183, 185 and 187.
+https://laws.gov.taipei/law/LawSearch/LawChapterArticle/FL012456?chapterno=12
+Taipei City Traffic Engineering Office, marking standard drawings,
+pages 2, 3 and 11. The walking icons in the game are original artwork.
+https://www-ws.gov.taipei/Download.ashx?icon=..pdf&n=MTE05qiZ57ea5qiZ5rqW5ZyWKDExNDA4MTEpKOS%2Fruato%2BiNieahiCkucGRm&u=LzAwMS9VcGxvYWQvNDU2L3JlbGZpbGUvMC8xMzQwMTAvNTJmOTkzYjAtNmEzZC00N2QxLThkNzYtYWYwOWRlMmUxNmVmLnBkZg%3D%3D
+Te-Hsin Chi, National Taiwan University (2024), DOI 10.6342/NTU202402344.
+Existing 2023 street profiles in Appendix C, tables 17 and 26.
+Selected blocks only. Turn pockets can vary within each block.
+https://www-ws.gov.taipei/001/Upload/371/relfile/18936/4254292/75abd9d7-1149-46de-b211-ac9a9e738d81.pdf#page=327
+Taipei City Traffic Engineering Office, October 2026 exclusive scooter
+lane and reversible lane tables. Weekday presets apply to mapped schedules.
+https://www-ws.gov.taipei/Download.ashx?icon=.pdf&n=6Ie65YyX5biC5qmf5oWi6LuK5YSq5YWI6YGT5Y%2BK5qmf5oWi6LuK5bCI55So6YGTLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDU2L3JlbGZpbGUvMC8zMDM2OC8xMjk2ZGIxYS0xMmMwLTQ5M2MtYjI1NC1mYjQ1NzllYTI0NDQucGRm#page=2
+https://www-ws.gov.taipei/Download.ashx?icon=.pdf&n=6Kq%2F5pKl6LuK6YGTKDExNS4xMCkucGRm&u=LzAwMS9VcGxvYWQvNDU2L3JlbGZpbGUvMC8zMDIzOS9jZjEzYWRiYi1hNDZlLTQwNDktYmY2OC0zNzNhMTQyYzk3NGQucGRm
+New Taipei City, replacement Zhongzheng Bridge deck design.
+https://www.contcg.ntpc.gov.tw/page/case/show.aspx?num=213
+Taipei Xinyi development study, 2007, table 6.6.1-1. Historical lane
+counts used on the section of Songzhi Road south of Xinyi Road.
+https://www-ws.gov.taipei/Download.ashx?icon=..pdf&n=QzA2LlBERg%3D%3D&u=LzAwMS9VcGxvYWQvMzYzL3JlbGZpbGUvNDU1MDUvNzk1MDU1OC85MTdjYzY4Ni1lYzQ1LTQyMzctYjNiZi1hMGZhZmFlN2I4ZDAucGRm#page=73
+MOTC, Guandu Bridge approach and main span configuration.
+https://168.motc.gov.tw/theme/news/post/2107261656121
+
+Architectural references for original landmark models
+Taipei Nan Shan Plaza, Mitsubishi Jisho Design
+https://www.mjd.co.jp/en/projects/27998/
+Tao Zhu Yin Yuan, rotating floor design
+https://www.tao-zhu.com.tw/TA_zhu-2-en.html
+Taipei City Hall, Taipei Travel
+https://www.travel.taipei/en/attraction/details/2484
+
+Fubon Tower and Fubon Art Museum, Renzo Piano Building Workshop
+https://www.rpbw.com/project/fubon-tower-and-fubon-art-museum
+Far Eastern Mega Tower, KRIS YAO | ARTECH
+https://www.krisyaoartech.com/en/projects/corporate/Far-Eastern-Mega-Tower
+Shin Kong Life Tower and the Taipei City Hall station complex
+https://en.skyscrapers.tw/building/?id=150
+https://en.skyscrapers.tw/building/?id=131
+Dream Plaza, Uni-President
+https://www.uni-ustyle.com.tw/en/about-us/7
+
+Terrain and materials
+Mapzen Terrain Tiles, USGS SRTM and GMTED2010, NOAA ETOPO1.
+https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+Poly Haven CC0 materials
+Asphalt 02 by Rob Tuytel https://polyhaven.com/a/asphalt_02
+Square concrete pavers by Amal Kumar https://polyhaven.com/a/square_concrete_pavers
+Leafy grass by Charlotte Baglioni https://polyhaven.com/a/leafy_grass
+
+Online data
+Municipal building catalogs and nearby scans © Taipei City Government
+and National Land Surveying and Mapping Center, Taiwan. Their imagery,
+textures and photographic meshes stream separately from provider services.
+https://3d.taipei/
+https://historygis.udd.gov.taipei/
+https://3dtiles.nlsc.gov.tw/tiles3d/Service
+https://maps.nlsc.gov.tw/
+
+The release includes software notices in NOTICE.txt at the site root.
+
+Land cover in the game is resampled, combined with local map detail, and
+used to estimate vegetation and areas of missing buildings. The optional
+parcels layer combines built-up land with 2026 Taiwan MOI surface and
+terrain heights and OpenStreetMap exclusion masks. Parcel geometry,
+facades, individual trees and surface finishes are illustrative.
+© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium
+Zanaga, D. et al. (2022). ESA WorldCover 10 m 2021 v200.
+https://doi.org/10.5281/zenodo.7254221
+https://esa-worldcover.org/en/data-access
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+Waterfront data © OpenStreetMap contributors (ODbL 1.0).
+https://www.openstreetmap.org/copyright
+Piers, embankments, ferry lines and licensed vector tile shorelines were simplified and clipped for gameplay.

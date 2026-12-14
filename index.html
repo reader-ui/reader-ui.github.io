@@ -1188,6 +1188,55 @@
     .ed-text { min-height: 50vh; }
   }
 
+  /* ---------- Game (Twin City Ride, served from game/) ---------- */
+  .gm-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-card);
+  }
+
+  .gm-card[hidden], .gm-stage[hidden] { display: none; }
+  .gm-info { flex: 1; min-width: 240px; }
+  .gm-info h3 { margin: 0 0 6px; font-size: 18px; }
+  .gm-info p { margin: 0 0 6px; font-size: 13px; line-height: 1.6; color: var(--text-secondary); }
+  .gm-keys kbd {
+    display: inline-block;
+    min-width: 1.6em;
+    padding: 0 5px;
+    border: 1px solid var(--border);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    background: var(--bg);
+    font: 600 11px/1.6 inherit;
+    text-align: center;
+    color: var(--text);
+  }
+
+  .gm-card .vw-btn.primary { height: 44px; padding: 0 26px; font-size: 15px; }
+  .gm-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .gm-bar a.vw-btn { text-decoration: none; }
+
+  .gm-frame-wrap {
+    position: relative;
+    height: calc(100vh - 230px);
+    min-height: 420px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #10191c;
+  }
+
+  .gm-frame-wrap iframe { display: block; width: 100%; height: 100%; border: 0; }
+  .gm-frame-wrap:fullscreen { height: 100%; border-radius: 0; }
+
+  @media (max-width: 760px) {
+    .gm-frame-wrap { height: calc(100vh - 210px); min-height: 360px; }
+  }
+
   /* ---------- Local file picker ---------- */
   .local-upload { margin-top: 8px; }
 
@@ -2457,6 +2506,10 @@
         <span class="icn">&#9998;</span>
         <span class="text">Editor</span>
       </button>
+      <button class="nav-a" data-tab="game">
+        <span class="icn">&#127918;</span>
+        <span class="text">Game</span>
+      </button>
     </nav>
 
     <div class="header-spacer"></div>
@@ -2611,6 +2664,32 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-game">
+        <div class="sec-head first">
+          <span class="icn">&#127918;</span>
+          <span class="main-title">Twin City Ride</span>
+          <span class="sub-title">(free-roam Taipei &amp; New Taipei in 3D &mdash; runs in your browser)</span>
+        </div>
+
+        <div class="gm-card" id="gm-card">
+          <div class="gm-info">
+            <h3>Explore real Taipei streets on foot or by car</h3>
+            <p>The first area downloads when you start (tens of MB on first play, cached afterwards). Needs a browser with WebGL&nbsp;2.</p>
+            <p class="gm-keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> drive &middot; <kbd>Space</kbd> drift &middot; <kbd>F</kbd> walk / get in &middot; <kbd>M</kbd> map &middot; <kbd>G</kbd> garage &middot; <kbd>C</kbd> camera &middot; <kbd>R</kbd> recover. Touch controls appear on phones.</p>
+          </div>
+          <button type="button" class="vw-btn primary" id="gm-play">&#9654; Play</button>
+        </div>
+
+        <div class="gm-stage" id="gm-stage" hidden>
+          <div class="gm-bar">
+            <button type="button" class="vw-btn primary" id="gm-full">&#x26F6; Full screen</button>
+            <a class="vw-btn" href="game/" target="_blank" rel="noopener">Open in new tab</a>
+            <button type="button" class="vw-btn" id="gm-stop">Stop game</button>
+          </div>
+          <div class="gm-frame-wrap" id="gm-wrap"></div>
         </div>
       </div>
 
@@ -5137,7 +5216,7 @@
 
   // ============ Tab switching (SFACG top nav) ============
   var tabBtns = document.querySelectorAll('.nav-a');
-  var tabPanels = { books: document.getElementById('tab-books'), links: document.getElementById('tab-links'), sf: document.getElementById('tab-sf'), viewer: document.getElementById('tab-viewer'), editor: document.getElementById('tab-editor') };
+  var tabPanels = { books: document.getElementById('tab-books'), links: document.getElementById('tab-links'), sf: document.getElementById('tab-sf'), viewer: document.getElementById('tab-viewer'), editor: document.getElementById('tab-editor'), game: document.getElementById('tab-game') };
   var linksLoaded = false;
   var sfLoaded = false;
 
@@ -6634,6 +6713,46 @@
   });
 
   window.addEventListener('pagehide', edSaveNow);
+
+  // ============ Game tab ============
+  // The game is a separate static build under game/. Nothing of it loads
+  // until Play is pressed; Stop removes the frame to free the GPU and memory.
+  var $gmCard = document.getElementById('gm-card');
+  var $gmStage = document.getElementById('gm-stage');
+  var $gmWrap = document.getElementById('gm-wrap');
+
+  function gmFocus() {
+    var f = $gmWrap.querySelector('iframe');
+    if (f) f.focus();
+  }
+
+  document.getElementById('gm-play').addEventListener('click', function () {
+    var f = document.createElement('iframe');
+    f.src = basePath + 'game/';
+    f.title = 'Twin City Ride';
+    f.allow = 'fullscreen; gamepad; autoplay; accelerometer; gyroscope';
+    f.setAttribute('allowfullscreen', '');
+    f.addEventListener('load', gmFocus);
+    $gmWrap.appendChild(f);
+    $gmCard.hidden = true;
+    $gmStage.hidden = false;
+    gmFocus();
+  });
+
+  document.getElementById('gm-full').addEventListener('click', function () {
+    var req = $gmWrap.requestFullscreen || $gmWrap.webkitRequestFullscreen;
+    if (req) {
+      Promise.resolve(req.call($gmWrap)).then(gmFocus, function () { window.open(basePath + 'game/', '_blank', 'noopener'); });
+    } else {
+      window.open(basePath + 'game/', '_blank', 'noopener');  // iPhone Safari: no element fullscreen
+    }
+  });
+
+  document.getElementById('gm-stop').addEventListener('click', function () {
+    $gmWrap.innerHTML = '';
+    $gmStage.hidden = true;
+    $gmCard.hidden = false;
+  });
 
   // ============ Reading settings (typeface, line height) ============
   var fontFamily = localStorage.getItem('reader-font') || 'serif';
