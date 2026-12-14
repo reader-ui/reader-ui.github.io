@@ -1200,7 +1200,6 @@
     background: var(--bg-card);
   }
 
-  .gm-card[hidden], .gm-stage[hidden] { display: none; }
   .gm-info { flex: 1; min-width: 240px; }
   .gm-info h3 { margin: 0 0 6px; font-size: 18px; }
   .gm-info p { margin: 0 0 6px; font-size: 13px; line-height: 1.6; color: var(--text-secondary); }
@@ -1212,30 +1211,63 @@
     border-bottom-width: 2px;
     border-radius: 4px;
     background: var(--bg);
-    font: 600 11px/1.6 inherit;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.6;
     text-align: center;
     color: var(--text);
   }
 
   .gm-card .vw-btn.primary { height: 44px; padding: 0 26px; font-size: 15px; }
-  .gm-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-  .gm-bar a.vw-btn { text-decoration: none; }
+  .gm-card .gm-links { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
+  .gm-card a.vw-btn { justify-content: center; text-decoration: none; }
 
-  .gm-frame-wrap {
-    position: relative;
-    height: calc(100vh - 230px);
-    min-height: 420px;
-    border-radius: 12px;
-    overflow: hidden;
+  /* While playing, the game covers the whole window (and the whole screen
+     where the browser allows it), with two small buttons on the left edge. */
+  .gm-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
     background: #10191c;
   }
 
-  .gm-frame-wrap iframe { display: block; width: 100%; height: 100%; border: 0; }
-  .gm-frame-wrap:fullscreen { height: 100%; border-radius: 0; }
+  .gm-stage[hidden] { display: none; }
+  .gm-stage iframe { display: block; width: 100%; height: 100%; border: 0; }
 
-  @media (max-width: 760px) {
-    .gm-frame-wrap { height: calc(100vh - 210px); min-height: 360px; }
+  .gm-ctl {
+    position: absolute;
+    left: max(6px, env(safe-area-inset-left));
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 1;
   }
+
+  .gm-ctl button {
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+    background: rgba(16, 25, 28, 0.55);
+    color: #fff;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.15s;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+
+  .gm-ctl button:hover, .gm-ctl button:focus-visible { opacity: 1; }
+  .gm-ctl button[hidden] { display: none; }
+  html.gm-playing, html.gm-playing body { overflow: hidden; }
 
   /* ---------- Local file picker ---------- */
   .local-upload { margin-top: 8px; }
@@ -2674,22 +2706,23 @@
           <span class="sub-title">(free-roam Taipei &amp; New Taipei in 3D &mdash; runs in your browser)</span>
         </div>
 
-        <div class="gm-card" id="gm-card">
+        <div class="gm-card">
           <div class="gm-info">
             <h3>Explore real Taipei streets on foot or by car</h3>
-            <p>The first area downloads when you start (tens of MB on first play, cached afterwards). Needs a browser with WebGL&nbsp;2.</p>
-            <p class="gm-keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> drive &middot; <kbd>Space</kbd> drift &middot; <kbd>F</kbd> walk / get in &middot; <kbd>M</kbd> map &middot; <kbd>G</kbd> garage &middot; <kbd>C</kbd> camera &middot; <kbd>R</kbd> recover. Touch controls appear on phones.</p>
+            <p>Plays full screen. The first play downloads the city (tens of MB); after that it starts from this device. Needs a browser with WebGL&nbsp;2.</p>
+            <p class="gm-keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> drive &middot; <kbd>Space</kbd> drift &middot; <kbd>F</kbd> walk / get in &middot; <kbd>M</kbd> map &middot; <kbd>G</kbd> garage &middot; <kbd>C</kbd> camera &middot; <kbd>R</kbd> recover &middot; the &times; on the left edge exits. Touch controls appear on phones.</p>
           </div>
-          <button type="button" class="vw-btn primary" id="gm-play">&#9654; Play</button>
+          <div class="gm-links">
+            <button type="button" class="vw-btn primary" id="gm-play">&#9654; Play full screen</button>
+            <a class="vw-btn" href="game/" target="_blank" rel="noopener">Open in new tab</a>
+          </div>
         </div>
 
         <div class="gm-stage" id="gm-stage" hidden>
-          <div class="gm-bar">
-            <button type="button" class="vw-btn primary" id="gm-full">&#x26F6; Full screen</button>
-            <a class="vw-btn" href="game/" target="_blank" rel="noopener">Open in new tab</a>
-            <button type="button" class="vw-btn" id="gm-stop">Stop game</button>
+          <div class="gm-ctl">
+            <button type="button" id="gm-exit" title="Exit the game" aria-label="Exit the game">&times;</button>
+            <button type="button" id="gm-full" title="Full screen" aria-label="Full screen">&#x26F6;</button>
           </div>
-          <div class="gm-frame-wrap" id="gm-wrap"></div>
         </div>
       </div>
 
@@ -5240,6 +5273,7 @@
         loadSfBooks();
       }
       if (target === 'editor') startEditorTab();
+      if (target === 'game') warmGame();
     });
   });
 
@@ -6715,44 +6749,80 @@
   window.addEventListener('pagehide', edSaveNow);
 
   // ============ Game tab ============
-  // The game is a separate static build under game/. Nothing of it loads
-  // until Play is pressed; Stop removes the frame to free the GPU and memory.
-  var $gmCard = document.getElementById('gm-card');
+  // The game is a separate static build under game/, run in a frame that
+  // covers the whole window (and the screen, where the browser allows it).
+  // Nothing of it loads until the Game tab is opened; Exit removes the frame
+  // to free the GPU and memory.
   var $gmStage = document.getElementById('gm-stage');
-  var $gmWrap = document.getElementById('gm-wrap');
+  var $gmFull = document.getElementById('gm-full');
+  var gmUrl = basePath + 'game/';
+  document.body.appendChild($gmStage);  // out of the scrolling page, so nothing can clip it
+
+  function gmFsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function gmCanFullscreen() { return !!($gmStage.requestFullscreen || $gmStage.webkitRequestFullscreen); }
+
+  function gmEnterFullscreen() {
+    var req = $gmStage.requestFullscreen || $gmStage.webkitRequestFullscreen;
+    if (!req) return;
+    try { Promise.resolve(req.call($gmStage, { navigationUI: 'hide' })).then(gmFocus, function () {}); } catch (e) {}
+  }
+
+  function gmExitFullscreen() {
+    var exit = document.exitFullscreen || document.webkitExitFullscreen;
+    if (gmFsElement() && exit) { try { Promise.resolve(exit.call(document)).catch(function () {}); } catch (e) {} }
+  }
 
   function gmFocus() {
-    var f = $gmWrap.querySelector('iframe');
-    if (f) f.focus();
+    var f = $gmStage.querySelector('iframe');
+    if (f) { f.focus(); try { f.contentWindow.focus(); } catch (e) {} }
+  }
+
+  function gmSyncFullBtn() {
+    $gmFull.hidden = !gmCanFullscreen() || !!gmFsElement();
+  }
+
+  // Opening the tab warms the browser up: the game page and the scripts it
+  // starts with are fetched in the background (and kept by the service
+  // worker), so Play has less to wait for.
+  var gmWarmed = false;
+  function warmGame() {
+    if (gmWarmed) return;
+    gmWarmed = true;
+    fetch(gmUrl).then(function (r) { return r.ok ? r.text() : ''; }).then(function (html) {
+      var re = /(?:src|href)="\.\/(assets\/[^"]+\.(?:js|css))"/g, m;
+      while ((m = re.exec(html))) fetch(gmUrl + m[1]).catch(function () {});
+    }).catch(function () {});
   }
 
   document.getElementById('gm-play').addEventListener('click', function () {
-    var f = document.createElement('iframe');
-    f.src = basePath + 'game/';
-    f.title = 'Twin City Ride';
-    f.allow = 'fullscreen; gamepad; autoplay; accelerometer; gyroscope';
-    f.setAttribute('allowfullscreen', '');
-    f.addEventListener('load', gmFocus);
-    $gmWrap.appendChild(f);
-    $gmCard.hidden = true;
+    if (!$gmStage.querySelector('iframe')) {
+      var f = document.createElement('iframe');
+      f.src = gmUrl;
+      f.title = 'Twin City Ride';
+      f.allow = 'fullscreen; gamepad; autoplay; accelerometer; gyroscope';
+      f.setAttribute('allowfullscreen', '');
+      f.addEventListener('load', gmFocus);
+      $gmStage.appendChild(f);
+    }
     $gmStage.hidden = false;
+    document.documentElement.classList.add('gm-playing');
+    gmEnterFullscreen();  // must run inside the click; iPhone Safari just keeps the window-sized view
+    gmSyncFullBtn();
     gmFocus();
   });
 
-  document.getElementById('gm-full').addEventListener('click', function () {
-    var req = $gmWrap.requestFullscreen || $gmWrap.webkitRequestFullscreen;
-    if (req) {
-      Promise.resolve(req.call($gmWrap)).then(gmFocus, function () { window.open(basePath + 'game/', '_blank', 'noopener'); });
-    } else {
-      window.open(basePath + 'game/', '_blank', 'noopener');  // iPhone Safari: no element fullscreen
-    }
+  $gmFull.addEventListener('click', gmEnterFullscreen);
+
+  document.getElementById('gm-exit').addEventListener('click', function () {
+    gmExitFullscreen();
+    var f = $gmStage.querySelector('iframe');
+    if (f) f.remove();
+    $gmStage.hidden = true;
+    document.documentElement.classList.remove('gm-playing');
   });
 
-  document.getElementById('gm-stop').addEventListener('click', function () {
-    $gmWrap.innerHTML = '';
-    $gmStage.hidden = true;
-    $gmCard.hidden = false;
-  });
+  document.addEventListener('fullscreenchange', function () { gmSyncFullBtn(); gmFocus(); });
+  document.addEventListener('webkitfullscreenchange', function () { gmSyncFullBtn(); gmFocus(); });
 
   // ============ Reading settings (typeface, line height) ============
   var fontFamily = localStorage.getItem('reader-font') || 'serif';

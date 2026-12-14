@@ -1,4 +1,4 @@
-// Service worker: serves the app page itself, nothing else.
+// Service worker: serves the app page itself, and caches the game (game/).
 //
 // A chapter link such as /books/<Book>/3 has no file behind it, so without
 // this worker Pages answers with 404.html, which bounces to the site root,
@@ -50,8 +50,44 @@ function refreshShell() {
   });
 }
 
+// The game under game/ is ~50 MB of scripts and map data. Its scripts have
+// content hashes in their names, so a cached copy is always right: serve it
+// from the cache with no request at all. Everything else of the game (its
+// page and map data) is served from the cache at once and refreshed behind,
+// so a second play starts without downloading the city again.
+var GAME_CACHE = 'reader-game-v1';
+var GAME_PATH = SCOPE.pathname + 'game/';
+
+function isGameFile(url) {
+  return url.origin === SCOPE.origin && url.pathname.indexOf(GAME_PATH) === 0;
+}
+
+function gameFetch(event) {
+  var req = event.request;
+  var url = new URL(req.url);
+  var key = url.origin + url.pathname;  // ignore cache-busting queries
+  var hashed = url.pathname.indexOf(GAME_PATH + 'assets/') === 0;
+  return caches.open(GAME_CACHE).then(function (cache) {
+    return cache.match(key).then(function (cached) {
+      var fresh = fetch(req).then(function (res) {
+        if (res.status === 200 && res.type === 'basic') cache.put(key, res.clone()).catch(function () {});
+        return res;
+      });
+      if (cached) {
+        if (!hashed) event.waitUntil(fresh.catch(function () {}));
+        return cached;
+      }
+      return fresh;
+    });
+  });
+}
+
 self.addEventListener('fetch', function (event) {
   var req = event.request;
+  if (req.method === 'GET' && !req.headers.has('range') && isGameFile(new URL(req.url))) {
+    event.respondWith(gameFetch(event));
+    return;
+  }
   if (req.method !== 'GET' || req.mode !== 'navigate') return;
   var url = new URL(req.url);
   if (!isAppRoute(url)) return;
