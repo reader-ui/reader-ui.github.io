@@ -997,6 +997,52 @@
     white-space: nowrap;
   }
 
+  /* Full screen: only the pictures and files, on a dark page that fills the
+     screen. The bar slides away while scrolling down and returns on the way
+     back up. "Fit screen" shows each picture whole instead of full width. */
+  html.vw-fs-on, html.vw-fs-on body { overflow: hidden; }
+
+  .vw-result.vw-fs {
+    position: fixed;
+    inset: 0;
+    z-index: 2500;
+    margin: 0;
+    padding: 0 0 48px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    background: #0e0f11;
+    color: #e8e8e8;
+  }
+
+  .vw-fs .vw-bar {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    margin: 0;
+    padding: 8px max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left));
+    background: rgba(14, 15, 17, 0.9);
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    transition: transform 0.2s ease;
+  }
+
+  .vw-fs .vw-bar.vw-bar-hide { transform: translateY(-100%); }
+  .vw-fs .vw-title { font-size: 14px; }
+  .vw-fs .vw-sub, .vw-fs .vw-slot-name { color: rgba(255, 255, 255, 0.5); }
+  .vw-fs .vw-btn { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.2); color: #eee; }
+  .vw-fs .vw-btn:hover { border-color: var(--accent); color: #fff; }
+  .vw-fs .vw-folders, .vw-fs .vw-files { padding: 0 12px; }
+  .vw-fs .vw-gallery { margin-top: 0; }
+  .vw-fs .vw-slot { max-width: 1280px; }
+  .vw-fs .vw-slot img { background: rgba(255, 255, 255, 0.04); }
+  .vw-fs .vw-slot img.ready { background: none; }
+  .vw-fs .vw-slot-name { padding-left: 8px; padding-right: 8px; }
+  .vw-fs.vw-fit-screen .vw-slot { max-width: none; }
+  .vw-fs.vw-fit-screen .vw-slot img.ready { width: auto; max-width: 100%; max-height: 100vh; max-height: 100dvh; margin: 0 auto; }
+  .vw-fs .vw-file { color: var(--text); }
+
   /* ---------- Editor (edit a book, download EPUB / TXT) ---------- */
   .ed-start[hidden], .ed-work[hidden] { display: none; }
 
@@ -2622,6 +2668,8 @@
             <span class="vw-title" id="vw-title"></span>
             <span class="vw-sub" id="vw-sub"></span>
             <button type="button" class="vw-btn" id="vw-gbk" hidden title="Re-read the file names as Chinese (GBK)">Fix garbled names</button>
+            <button type="button" class="vw-btn" id="vw-fit" hidden title="Show each picture whole, or across the full width">Fit: width</button>
+            <button type="button" class="vw-btn primary" id="vw-full" title="Show only the pictures and files, full screen">&#x26F6; Full screen</button>
             <button type="button" class="vw-btn" id="vw-close">Close</button>
           </div>
           <div class="vw-folders" id="vw-folders"></div>
@@ -5904,7 +5952,8 @@
   function selectVwChip(chip) {
     var chips = $vwFolders.children;
     for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('active', chips[i] === chip);
-    $vwResult.scrollIntoView({ block: 'start' });
+    if (vwFsOn) $vwResult.scrollTop = 0;
+    else $vwResult.scrollIntoView({ block: 'start' });
   }
 
   function renderVwGallery(images) {
@@ -6004,6 +6053,87 @@
     });
   }
 
+  // ---- Full screen for the whole result (pictures + files) ----
+  var $vwFull = document.getElementById('vw-full');
+  var $vwFit = document.getElementById('vw-fit');
+  var vwFsOn = false;       // the result fills the window
+  var vwFsOwns = false;     // ...and asked the browser for full screen itself
+  var vwLbOwnsFs = false;   // the single-picture view asked for it
+
+  function vwFsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+
+  // Returns true when this call asked the browser for full screen.
+  function vwRequestFs() {
+    var el = document.documentElement;
+    var req = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (!req || vwFsElement()) return false;
+    try {
+      var p = req.call(el, { navigationUI: 'hide' });
+      if (p && p.catch) p.catch(function () {});
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function vwExitFs() {
+    var exit = document.exitFullscreen || document.webkitExitFullscreen;
+    if (!vwFsElement() || !exit) return;
+    try { var p = exit.call(document); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+  }
+
+  // The picture at the top of the view, so switching modes keeps your place.
+  function vwTopSlot() {
+    var slots = $vwGallery.children, top = vwFsOn ? $vwResult.getBoundingClientRect().top + 60 : 80;
+    for (var i = 0; i < slots.length; i++) if (slots[i].getBoundingClientRect().bottom > top) return slots[i];
+    return null;
+  }
+
+  function setVwFull(on) {
+    if (on === vwFsOn) return;
+    var keep = vwTopSlot();
+    vwFsOn = on;
+    $vwResult.classList.toggle('vw-fs', on);
+    document.documentElement.classList.toggle('vw-fs-on', on);
+    $vwFull.innerHTML = on ? 'Exit full screen' : '&#x26F6; Full screen';
+    $vwFit.hidden = !on;
+    vwBarShown(true);
+    if (on) vwFsOwns = vwRequestFs();
+    else if (vwFsOwns) { vwFsOwns = false; vwExitFs(); }
+    if (keep) keep.scrollIntoView({ block: 'start' });
+  }
+
+  var $vwBar = $vwResult.querySelector('.vw-bar');
+  function vwBarShown(show) { $vwBar.classList.toggle('vw-bar-hide', !show); }
+  var vwLastScroll = 0;
+  $vwResult.addEventListener('scroll', function () {
+    if (!vwFsOn) return;
+    var y = $vwResult.scrollTop;
+    if (y > vwLastScroll + 12 && y > 80) vwBarShown(false);
+    else if (y < vwLastScroll - 12 || y < 80) vwBarShown(true);
+    vwLastScroll = y;
+  }, { passive: true });
+
+  $vwFull.addEventListener('click', function () { setVwFull(!vwFsOn); });
+  $vwFit.addEventListener('click', function () {
+    var keep = vwTopSlot();
+    var screenFit = $vwResult.classList.toggle('vw-fit-screen');
+    $vwFit.textContent = screenFit ? 'Fit: screen' : 'Fit: width';
+    if (keep) keep.scrollIntoView({ block: 'start' });
+  });
+
+  function vwOnFsChange() {
+    if (vwFsElement()) return;
+    // The browser left full screen (Esc, or its own button).
+    if (vwLbOwnsFs) { vwLbOwnsFs = false; closeVwLightbox(); }
+    if (vwFsOn && vwFsOwns) { vwFsOwns = false; setVwFull(false); }
+  }
+  document.addEventListener('fullscreenchange', vwOnFsChange);
+  document.addEventListener('webkitfullscreenchange', vwOnFsChange);
+
+  // Where the browser has no full screen (iPhone), Esc / the button still exit.
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && vwFsOn && (!vwLb || vwLb.hidden)) setVwFull(false);
+  });
+
   // ---- Full-screen picture view: ←/→ or swipe to move, Esc to close ----
   var vwLb = null, vwLbIndex = 0;
 
@@ -6043,6 +6173,7 @@
   function openVwLightbox(i) {
     if (!vwImages.length) return;
     ensureVwLightbox().hidden = false;
+    vwLbOwnsFs = vwRequestFs();  // already full screen when the strip is
     showVwLightbox(i);
   }
 
@@ -6061,6 +6192,7 @@
   function closeVwLightbox() {
     if (!vwLb || vwLb.hidden) return;
     vwLb.hidden = true;
+    if (vwLbOwnsFs) { vwLbOwnsFs = false; vwExitFs(); }
     // Keep the strip in step with where the full-screen view left off.
     var slot = $vwGallery.children[vwLbIndex];
     if (slot) slot.scrollIntoView({ block: 'start' });
@@ -6090,6 +6222,7 @@
     showVwArchive(vwArchive);
   });
   document.getElementById('vw-close').addEventListener('click', function () {
+    setVwFull(false);
     if (vwWorker) { vwWorker.terminate(); vwWorker = null; }
     vwJobId++;
     vwArchive = null;
