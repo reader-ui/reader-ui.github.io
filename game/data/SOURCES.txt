@@ -12,6 +12,20 @@ https://openfreemap.org/   https://openmaptiles.org/
 
 Local roads, estimated grade profiles, directions, transit, buildings,
 businesses, selected parking and bridge geometry are adapted from map data.
+Taipei Songshan and Taoyuan airport outlines, runways, taxiways, terminal
+footprints and mapped boarding bridges use the same OpenStreetMap extract.
+Roof forms, terminal details, aircraft, occupancy and movement are artistic.
+T2 uses an illustrative upper road linked to mapped kerbs. Its centreline,
+lane widths and height are estimates. The departure level was informed by
+https://www.cna.com.tw/news/ahel/202407210043.aspx
+The Huanhe Road marking review uses NLSC PHOTO2 as reference only.
+https://maps.nlsc.gov.tw/S09SOA/pro/Wmts_ajax_list.jsp
+The packaged building polygons are clipped for clearance to the simulated
+street and deck widths in the two driving layouts.
+Regional elevated road meshes, flight road and roof sheets, and 3D
+districts use these same local sources,
+including OpenStreetMap contributors. Roof colours, shadows, facades and
+estimated block shapes are illustrated for the game.
 The OSM-derived database is available under ODbL 1.0. The packed local data
 and indexes accompany the game. Refresh scripts are in the source checkout.
 Building finishes, vehicles and street activity are illustrations. Lane
@@ -20,10 +34,31 @@ access and grades are simplified for play. Do not use for navigation.
 Taiwan government open data under the Open Government Data License 1.0
 https://data.gov.tw/en/license
 Ministry of the Interior, Taiwan. Heights estimated using paired 2026
-20 m digital surface and terrain grids for Taipei and New Taipei.
-The local relief layer resamples terrain heights and flattens roads and structures.
+20 m digital surface and terrain grids for Taipei, New Taipei, Keelung,
+Taoyuan, Hsinchu County and Yilan County. Ground, street altitude and
+relative bridge heights are modelled separately.
 https://data.gov.tw/dataset/178728
 https://data.gov.tw/dataset/178729
+
+MOTC Freeway Bureau, 2023 national freeway 100 m marker coordinates.
+An excerpt of 2,040 stations was used to fit northern road alignments.
+https://data.gov.tw/dataset/95016
+NGA EGM2008 via PROJ. Marker heights are adjusted for geoid separation
+and calibrated on open stretches. Estimated pavement elevations are
+for the game only. No geoid grid or raw terrain raster is distributed.
+https://cdn.proj.org/us_nga_egm08_25.tif
+
+Freeway Bureau. Xizhi No. 9 viaduct, M38D1 casebook figure 2, page 20.
+https://www.freeway.gov.tw/Upload/202211/高速公路耐震補強工程具特殊性之補強案例資料.pdf
+Freeway 2 widening report, Zhongshan Road to Danan.
+https://www.freeway.gov.tw/UserFiles/File/Widening/100YEARREPORT/2011_ch4-6%281%29.pdf
+Wutu Creek crossing, Hsuehshan gradient and Wuyang elevated roads.
+https://www.freeway.gov.tw/Print.aspx?cnid=3003
+https://www.freeway.gov.tw/Publish.aspx?cnid=3814&p=120
+https://www.freeway.gov.tw/Publish.aspx?cnid=3013&p=8921
+Control Yuan, Linkou hillside approach limits.
+https://cybsbox.cy.gov.tw/CYBSBoxSSL/edoc/download/50019
+
 Taipei City Construction Management Office, building permit outlines and
 floor counts, October 2026. Selected by overlap and surface-height comparisons.
 https://data.gov.tw/dataset/151936
@@ -67,6 +102,9 @@ https://www-ws.gov.taipei/001/Upload/456/relfile/10162/9464536/ba5576f0-cb95-48a
 https://bote.gov.taipei/News_Content.aspx?n=512804BC5B3D57B0&s=EAB79317F08C2964
 Freeway Bureau, MOTC, and Highway Bureau, MOTC (交通部公路局).
 Lane observations matched to main carriageways, December 2026.
+Freeway Bureau vehicle detector list, 14 December 2026. ActualLaneNum
+from 26 entry and exit detectors informs local widths on 25 ramp ways.
+The game estimates transitions between observed cross sections.
 https://data.gov.tw/dataset/37661
 https://thbapp.thb.gov.tw/opendata/
 https://thbapp.thb.gov.tw/opendata/vd/info/VDList.xml
@@ -77,6 +115,10 @@ of the two carriageways and shared cantilever piers. Road elevations,
 tapers, clearances and the dimensions of individual piers are estimates.
 https://data.gov.tw/dataset/166496
 https://www.freeway.gov.tw/Publish.aspx?cnid=1906&p=4617
+https://www.freeway.gov.tw/Publish.aspx?cnid=1906&p=4618
+Freeway 2 permanent widening and lane transitions
+https://www.motc.gov.tw/ch/app/data/view?id=14&module=news&serno=202211290009
+https://www.freeway.gov.tw/Upload/202008/%E9%AB%98%E5%85%AC%E5%B1%8050%E5%B9%B4%E8%AA%8C_%E7%B2%BE%E8%A6%81%E7%89%88.pdf#page=45
 https://www.freeway.gov.tw/Publish.aspx?cnid=1906&p=4622
 https://www.freeway.gov.tw/Upload/Html/20141024101/page03.html
 https://www.freeway.gov.tw/Publish.aspx?cnid=3013&p=8921
@@ -91,6 +133,20 @@ Widths derived from these sources are estimates.
 https://data.taipei/dataset/detail?id=98b1b6a8-a092-423c-aab0-7dcb981d2a58
 https://data.taipei/dataset/detail?id=068be2c7-eea1-4303-91f8-fbf50c9b2aec
 https://data.taipei/dataset/detail?id=a9c282c5-3a43-41ed-badc-f9c1bdf1cc34
+Banqiao lane review and New Taipei City Hall
+New Taipei City Government, Banxin Station neighbourhood planning report, page 60.
+https://www.planning.ntpc.gov.tw/uploaddowndoc?dis=downloaddata&file=downloaddata%2F202401031712412.pdf&filedisplay=【公開展覽】變更板橋細部計畫（捷運板新站周邊地區工業區專案通盤檢討）書.pdf&flag=doc#page=60
+Additional lane markings visually estimated from NLSC PHOTO2. No aerial imagery is packaged.
+https://maps.nlsc.gov.tw/S09SOA/pro/Wmts_ajax_list.jsp
+New Taipei City Hall rooftop and observation gallery references. Original model and materials.
+https://www.ntpc.gov.tw/ch/home.jsp?dataserno=201403170007&id=28&mcustomize=news_view.jsp&parentpath=0%2C6%2C27
+https://www.sec.ntpc.gov.tw/home.jsp?id=c20ffc1064376a3a
+https://www.taipeinavi.com/special/80004429
+
+Freeway Bureau tunnel mileage by carriageway, Freeways 1, 3A, 3 and 5.
+https://www.freeway.gov.tw/Print.aspx?cnid=1290
+Covered lengths follow published values where matched. Portal offsets along
+mapped roads, underground gradients and fittings are estimates for play.
 Taipei City tunnel and bridge inventories.
 https://data.taipei/dataset/detail?id=c493d546-420c-49f2-b992-af058252f293
 https://data.taipei/dataset/detail?id=866a9982-0a63-421f-b120-9144fc6ce732

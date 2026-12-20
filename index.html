@@ -2751,14 +2751,14 @@
         <div class="sec-head first">
           <span class="icn">&#127918;</span>
           <span class="main-title">Twin City Ride</span>
-          <span class="sub-title">(free-roam Taipei &amp; New Taipei in 3D &mdash; runs in your browser)</span>
+          <span class="sub-title">(free-roam Taipei, New Taipei &amp; Taoyuan Airport in 3D &mdash; runs in your browser)</span>
         </div>
 
         <div class="gm-card">
           <div class="gm-info">
-            <h3>Explore real Taipei streets on foot or by car</h3>
+            <h3>Explore real Taipei streets on foot, by car or by plane</h3>
             <p>Plays full screen. The first play downloads the city (tens of MB); after that it starts from this device. Needs a browser with WebGL&nbsp;2.</p>
-            <p class="gm-keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> drive &middot; <kbd>Space</kbd> drift &middot; <kbd>F</kbd> walk / get in &middot; <kbd>M</kbd> map &middot; <kbd>G</kbd> garage &middot; <kbd>C</kbd> camera &middot; <kbd>R</kbd> recover &middot; the &times; on the left edge exits. Touch controls appear on phones.</p>
+            <p class="gm-keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> drive &middot; <kbd>Space</kbd> drift &middot; <kbd>F</kbd> walk / get in &middot; <kbd>M</kbd> map &middot; <kbd>G</kbd> garage &middot; <kbd>C</kbd> camera &middot; <kbd>Shift</kbd>+<kbd>R</kbd> tow to a road &middot; planes: <kbd>G</kbd> &rarr; Airplane, <kbd>T</kbd> takeoff, <kbd>K</kbd> flight controls &middot; the &times; on the left edge exits. Touch controls appear on phones.</p>
           </div>
           <div class="gm-links">
             <button type="button" class="vw-btn primary" id="gm-play">&#9654; Play full screen</button>
@@ -4135,6 +4135,20 @@
 
   // ============ Parse chapters ============
 
+  // Some exports join a whole chapter into one line. Lines that long get
+  // breaks back where a paragraph plainly ends: between two quotes, after a
+  // sentence end before a quote or 【, around 【】 system lines and ————
+  // dividers. Ordinary-length lines are left exactly as they are.
+  function restoreRunOnParagraphs(body) {
+    return body.split('\n').map(function (line) {
+      if (line.length < 800) return line;
+      return line
+        .replace(/(”)(?=“)|([。！？!?…~～])(?=[“【])|(】)(?=[“【])|(”)(?=【)/g, '$&\n')
+        .replace(/([^—\n])(?=—{4,})/g, '$1\n')
+        .replace(/(—{4,})(?=[^—\n])/g, '$1\n');
+    }).join('\n');
+  }
+
   // Collect all regex matches as {title, index} from text
   function collectMatches(text, regex) {
     var results = [], m;
@@ -4478,6 +4492,16 @@
       // hundreds of false positives. Force tilde parsing with chain validation.
       var painCandidates = collectMatches(text, /^\s*(\d+~[^\n]*)/gm);
       splits = extractNumberedChapters(text, painCandidates);
+    } else if ((text.match(/^[ \t]*===[ \t]*[^=\s][^\n]*?[ \t]*===[ \t]*$/gm) || []).length >= 3) {
+      // "=== 第1章 Title ===" exports: every fenced line is a heading (chapter,
+      // 番外, author's note), chapter numbers may restart, and chapters may be
+      // empty. Some titles carry an icon glyph and a run of spaces. Text
+      // that was run together into one line gets its paragraphs back.
+      splits = collectMatches(text, /^[ \t]*===[ \t]*([^=\s][^\n]*?)[ \t]*===[ \t]*$/gm);
+      splits.forEach(function (sp) {
+        sp.title = sp.title.replace(/[\uE000-\uF8FF]/g, '').replace(/\s+/g, ' ').trim() || '无题';
+        sp.runOn = true;
+      });
     } else {
 
     // --- Strategy 1: Chinese chapter markers (第X章, with optional 第X节 prefix) ---
@@ -4567,6 +4591,7 @@
       if (firstLine === splits[i].title || (splits[i].echo && splits[i].echo(firstLine))) {
         body = bodyNl >= 0 ? body.slice(bodyNl + 1).trim() : '';
       }
+      if (splits[i].runOn) body = restoreRunOnParagraphs(body);
       chapters.push({ title: splits[i].title, content: body, volume: splits[i].volume });
     }
   }
