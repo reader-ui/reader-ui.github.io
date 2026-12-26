@@ -241,3 +241,63 @@ https://creativecommons.org/licenses/by/4.0/
 Waterfront data © OpenStreetMap contributors (ODbL 1.0).
 https://www.openstreetmap.org/copyright
 Piers, embankments, ferry lines and licensed vector tile shorelines were simplified and clipped for gameplay.
+
+Bridge lanes, Qingpu and international flight districts, December 2026
+Additional map extracts © OpenStreetMap contributors, Open Database License 1.0.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+Overpass ways and nodes downloaded December 25, 2026. Derived data includes
+bridge turns and lane counts, Qingpu streets and building outlines, Kansai
+and Gaoqi aviation surfaces, the Rinku waterfront, roads, shorelines, land
+parcels and selected bridges. Building heights, details, vehicles and airport
+activity are partly or wholly simulated. The game uses no live flight data.
+
+Taipei and New Taipei bridge inventories
+https://data.taipei/dataset/detail?id=866a9982-0a63-421f-b120-9144fc6ce732
+https://data.ntpc.gov.tw/datasets/38061b5c-165e-48bf-baec-158dbd5b2c52
+Taipei Traffic Engineering Office, table 11-1, 115.11.30
+https://www-ws.gov.taipei/Download.ashx?icon=.pdf&n=6Ie65YyX5biC5qmf5oWi6LuK5YSq5YWI6YGT5Y%2BK5qmf5oWi6LuK5bCI55So6YGTLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDU2L3JlbGZpbGUvMC8zMDM2OC82NzFiNWFiYi03MjVmLTRhN2MtYTgyNi1hOTQwODE4NzQ5MzYucGRm#page=2
+Station measurements and signed scooter corridors cover only some locations.
+Splits within a scooter corridor, width allocations from total carriageway
+widths, missing lane counts and transitions between survey sites are estimates.
+
+Qingpu station, stadium and museum site references
+https://www.thsrc.com.tw/event/map/Taoyuan.pdf
+https://travel.tycg.gov.tw/zh-tw/Travel/Attraction/479
+https://www.dst.tycg.gov.tw/cp.aspx?n=11738
+
+Kansai runway reference RJBB AD 2.12 and terminal design
+https://nagodede.github.io/aip/japan/documents/RJBB_full.pdf#page=11
+https://www.rpbw.com/project/kansai-international-airport-terminal
+The Rinku wheel is included as a historical landmark.
+https://www.senyo.co.jp/202611011955/
+
+Xiamen Gaoqi runway and airport references
+https://www.openstreetmap.org/way/35450592
+https://yinlei.org/x-plane10/doc/ZSAM.pdf#page=15
+https://xiamenairport.com.cn/lkzn/cjwtjd.aspx
+The game follows the mapped pavement extent of about 3,459 m, longer than
+the 3,400 m declared runway. The landing references are offset from the ends.
+These original models are for entertainment only.
+On five Xiamen crossings and the Kansai access bridge, the carriageway
+counts come from mapped ways. Estimated lane widths range from 2.95 to
+3.60 m. Shoulder and median widths vary. These are flight scenery.
+
+Intersection review, 25 December 2026
+© OpenStreetMap contributors, Open Database License 1.0
+https://www.openstreetmap.org/copyright
+Qinjin Road and Lane 83 in Xizhi use the 14 December junction update
+https://www.openstreetmap.org/changeset/193272022
+A sample of 15 areas was checked against the 25 December 22:30 UTC
+OpenStreetMap data. The base Taiwan extract retains its original date.
+Some widths and movement choices use city records and gameplay rules.
+
+International flight coastlines and cockpit map
+Natural Earth 1:10m Land v5.1.1, public domain. Clipped and simplified.
+https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/
+Intermediate relief and fields are decorative. See docs/passage-land.md.
+
+Overseas driving districts, December 2026
+The Kansai and Gaoqi driving courses, junctions and shorelines are hand-authored
+for play. Landmark forms and road widths draw on the airport extracts credited
+above, © OpenStreetMap contributors, ODbL 1.0. Unsuitable for navigation.

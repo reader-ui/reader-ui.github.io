@@ -13,11 +13,25 @@ This folder contains a playable build of the free-roam game set in Taipei, New T
 
 ## Check the game
 
+Choose **Fly**, **Ride MRT** or **Boats** on the opening screen for other ways to travel. **Continue driving** and **Continue on foot** restore a previous street position when one is available.
+
+Open **Journal** or press **R** on the street to browse 30 optional trips covering 145 places. Try **Under Taipei 101** on foot or **Shop streets** by car. **Taipei streets**, **New Taipei streets** and **River crossings** each have six driving starts. Visit the stops in any order to collect stamps. Choose **Route** and follow directions to earn a car stamp, or use **Visit now** to jump there. Finish a trip and open it in the journal to save a postcard. Stamps and return points stay in this browser on this site.
+
 Select **Start exploring**. Accelerate with **W** or **↑**, steer with **A/D** or **←/→**, and brake or reverse with **S** or **↓**. Hold **Space** while turning to drift. There is no separate boost key. Your car stays driveable after a collision. Dents fade automatically without a repair button or a wait for engine power. The height readout next to **Tow** shows the estimated level above or below the street. Use **Shift + R** or **Tow** to move to a nearby road. Use **G** for the garage, **F** to walk or return to your vehicle, and **I** to talk nearby. Touch controls appear on phones.
+
+For a short drive, add `?place=yonghe-road`, `?place=wenlin` or `?place=chongyang-bridge` to the site address. Try either of the two new scooters in the 72-vehicle garage. Press **C** for the hood camera or **N** to see the signs at night.
 
 For a first drive, open **Settings**. **Steady camera** keeps the chase distance and field of view stable at speed, smooths turns and suppresses impact flashes. Choose **Narrow**, **Standard** or **Wide** under **Field of view**. **Sharp** adjusts resolution to your frame rate. Try **Balanced** or **Performance** if movement stutters. **High res** keeps a fixed resolution. **Road handling** varies acceleration, braking and grip by vehicle. Switch it off for arcade handling.
 
-For a close look at the new models, open the garage and rotate a taxi, a motorbike or a concrete mixer. In Xinyi, try walking to the planted balconies at **Tao Zhu Yin Yuan**. The street signs, shop windows and bicycle docks show their smallest details at walking distance. Nearby models share geometry, and distant models omit small fittings.
+For the new shopfronts, choose **Places → Streets**. Try **Dihua Street** for arched upper floors, red lanterns and displays of dried goods. **Da’an Road** has tea counters and rows of parked scooters. Press **C** once for the hood camera or **N** for Blue hour. Other starts include **Ningxia Road**, **Xinyang Street** and **Zhongshan Road · Fuzhong** in Banqiao. You can also add `?place=dihua` to the game URL to start the drive immediately.
+
+The buildings and stock are illustrations. Some signs use nearby mapped names, while others describe a type of shop. In Performance mode the game draws fewer display windows and upper floors. Leave **Fill gaps in city blocks** on for the fullest street view.
+
+For a close look at the vehicle models, open the garage and rotate a taxi, a motorbike or a concrete mixer. In Xinyi, try walking to the planted balconies at **Tao Zhu Yin Yuan**. The street signs, shop windows and bicycle docks show their smallest details at walking distance. Nearby models share geometry, and distant models omit small fittings.
+
+**Neighbourhood drives.** In **Places**, choose **Streets** or **Bridges** for 36 additional neighbourhood starts and 12 more river crossings. The garage has 12 additional models, including four scooters. Try `?place=macarthur-bridge` or `?place=yongkang`. For Taoyuan, open **Journal → Qingpu by road** or add `?place=qingpu-station`, `?place=qingpu-museum` or `?place=qingpu-ballpark` to the game address. Park with **F** to explore on foot.
+
+**Optional deliveries.** Open **Journal** with **R** and choose **Local delivery**. Drive to the marked stop and brake to complete the job. Earn points for a clean run and an on-time arrival. Points and streaks stay in this browser. All vehicles, destinations and flights are available from the beginning.
 
 Choose **Places → Airports** to start at Taipei Songshan or Taoyuan Terminals 1, 2 or 3. The plane button in the city switch goes straight to Taoyuan Terminal 1. At Terminal 2 choose **Arrivals** for ground-level pickup or **Departures** for the modelled upper road. Search **T3** for the construction site. The lower approach passes the arrivals frontage. Use the cross street between Hangzhan South and North roads to reach the upper loop. The Terminal 3 roads, concourse clearances and freeway approach heights are estimates for the game. Search **Freeway 2** for starts toward Yingge and the airport. Press **F** to park, **C** to switch walking views and **Z** or **X** to sidestep. Hold **Shift** to run. Press **F** to return to the vehicle. The buildings and aircraft are stylized, with simulated movement around the terminals.
 
@@ -26,6 +40,25 @@ Press **M** or tap the map button. Search **25A** to see the paired Taipei exits
 For any pin, select **Route** for a preview from your vehicle. Check the arrival direction and road level, then select **Follow route** for optional directions. **Explore here** moves you to the map pin. You can clear the route with **×** and roam freely.
 
 ### Choose your aircraft
+
+**New flights over Osaka Bay and Xiamen.** Choose **Garage → Airplane** and pick an aircraft. The globe on the flight panel opens the four options below. On a keyboard press a number while flying.
+
+| Key | Destination | Start |
+| --- | --- | --- |
+| 6 | Osaka Kansai (KIX) | Depart runway 06R. Use **Start on final** to approach 24R. |
+| 7 | Xiamen Gaoqi (XMN) | Depart runway 05. Approach the opposite end on 23. |
+| 8 | Rinku Town | Look for the Gate Tower, observation wheel, seaside park and rail interchange. |
+| 9 | Jimei Bridge | Follow the bridge across the channel toward Gaoqi. |
+
+The two flyovers begin in altitude hold at 360 m. Tap **Climb** or **Down** to take over. Use **Auto land** for a guided return to the local field. The back arrow or **Esc** restores the Taiwan street position. The 9 km local practice limit at each overseas airport lifts during a route. When stopped at KIX or XMN, choose **Drive** or press **Shift+F** for nearby roads. You can also enter through **Overseas** or the **Places** menu, then select Osaka Bay or Xiamen.
+
+**Street navigation.** Choose a destination on the map and compare Fast, Short and Local directions. The guide shows distance, estimated time, upcoming turns and a warning when you drive against the route.
+
+**Airport roads.** Choose Routes to set a GPS destination or start an optional timed delivery. Keep left in Osaka and right in Xiamen. Cross Sky Gate Bridge toward Rinku Town or take Jimei Bridge from Gaoqi. The airport roads and districts are compressed, hand-built interpretations. Return to a runway with the plane button or use the pause menu to return to Taiwan.
+
+**Fast jets and flight map.** In the garage, select the Kestrel to try the Sunrise and Tide wing designs. They share the Kestrel flight model. The map shows nearby runways, land, water and course guidance. Use + and − for range, Auto to return to automatic zoom and the map button to fold it away.
+
+The four aircraft use individual dimensions in metres. Gear compression, sliding, bank angle, the part that struck an obstacle and the direction of contact affect the response. Structural damage, terrain and airport geometry are approximations for play. Mapped features retain local scale. Many heights, facades, smaller roads, nearby blocks and distant hills are illustrative. Flight controls and runway data are for the game only.
 
 Open **Garage → Airplane** and choose the Islander twin turboprop, Kestrel fighter, Arrow delta jet or Meridian passenger jet. **Here** and **5** park the aircraft at your current spot, facing your direction with the wheels on the same road level. Choose an open area with room for the wings. **Taoyuan** and **Songshan** start on their runways. Choose **Air start** to begin at 360 m above your spot instead.
 

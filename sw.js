@@ -56,7 +56,7 @@ function refreshShell() {
 // from the cache with no request at all. Everything else of the game (its
 // page and map data) is served from the cache at once and refreshed behind,
 // so a second play starts without downloading the city again.
-var GAME_CACHE = 'reader-game-v2';  // bump when game/ is replaced
+var GAME_CACHE = 'reader-game-v3';  // bump when game/ is replaced
 var GAME_PATH = SCOPE.pathname + 'game/';
 
 function isGameFile(url) {
