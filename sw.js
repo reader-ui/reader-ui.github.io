@@ -1,4 +1,4 @@
-// Service worker: serves the app page itself, and caches the game (game/).
+// Service worker: serves the app page itself, and caches the games (game/, chronicles/).
 //
 // A chapter link such as /books/<Book>/3 has no file behind it, so without
 // this worker Pages answers with 404.html, which bounces to the site root,
@@ -26,6 +26,7 @@ self.addEventListener('activate', function (event) {
       return Promise.all(keys.map(function (k) {
         if (k.indexOf('reader-shell-') === 0 && k !== SHELL_CACHE) return caches.delete(k);
         if (k.indexOf('reader-game-') === 0 && k !== GAME_CACHE) return caches.delete(k);
+        if (k.indexOf('reader-chronicles-') === 0 && k !== CHRONICLES_CACHE) return caches.delete(k);
       }));
     }).then(function () { return self.clients.claim(); })
   );
@@ -59,8 +60,14 @@ function refreshShell() {
 var GAME_CACHE = 'reader-game-v3';  // bump when game/ is replaced
 var GAME_PATH = SCOPE.pathname + 'game/';
 
+// The second game is a single page; its own cache keeps it out of the way
+// when game/ is replaced.
+var CHRONICLES_CACHE = 'reader-chronicles-v1';  // bump when chronicles/ is replaced
+var CHRONICLES_PATH = SCOPE.pathname + 'chronicles/';
+
 function isGameFile(url) {
-  return url.origin === SCOPE.origin && url.pathname.indexOf(GAME_PATH) === 0;
+  return url.origin === SCOPE.origin &&
+    (url.pathname.indexOf(GAME_PATH) === 0 || url.pathname.indexOf(CHRONICLES_PATH) === 0);
 }
 
 function gameFetch(event) {
@@ -68,7 +75,7 @@ function gameFetch(event) {
   var url = new URL(req.url);
   var key = url.origin + url.pathname;  // ignore cache-busting queries
   var hashed = url.pathname.indexOf(GAME_PATH + 'assets/') === 0;
-  return caches.open(GAME_CACHE).then(function (cache) {
+  return caches.open(url.pathname.indexOf(CHRONICLES_PATH) === 0 ? CHRONICLES_CACHE : GAME_CACHE).then(function (cache) {
     return cache.match(key).then(function (cached) {
       var fresh = fetch(req).then(function (res) {
         if (res.status === 200 && res.type === 'basic') cache.put(key, res.clone()).catch(function () {});

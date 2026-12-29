@@ -1246,6 +1246,7 @@
     background: var(--bg-card);
   }
 
+  .gm-card + .gm-card { margin-top: 14px; }
   .gm-info { flex: 1; min-width: 240px; }
   .gm-info h3 { margin: 0 0 6px; font-size: 18px; }
   .gm-info p { margin: 0 0 6px; font-size: 13px; line-height: 1.6; color: var(--text-secondary); }
@@ -1294,6 +1295,9 @@
     gap: 6px;
     z-index: 1;
   }
+
+  /* For a game with its own menu down the left edge: keep below it. */
+  .gm-stage.gm-low .gm-ctl { top: auto; bottom: max(8px, env(safe-area-inset-bottom)); transform: none; }
 
   .gm-ctl button {
     width: 36px;
@@ -2750,19 +2754,31 @@
       <div class="tab-panel" id="tab-game">
         <div class="sec-head first">
           <span class="icn">&#127918;</span>
-          <span class="main-title">Twin City Ride</span>
-          <span class="sub-title">(free-roam Taipei, New Taipei &amp; Taoyuan Airport in 3D &mdash; runs in your browser)</span>
+          <span class="main-title">Games</span>
+          <span class="sub-title">(run in your browser, full screen)</span>
         </div>
 
         <div class="gm-card">
           <div class="gm-info">
-            <h3>Explore real Taipei streets on foot, by car, MRT, boat or plane</h3>
-            <p>Plays full screen. The first play downloads the city (tens of MB); after that it starts from this device. Needs a browser with WebGL&nbsp;2.</p>
+            <h3>Twin City Ride</h3>
+            <p>Explore real Taipei streets in 3D, on foot or by car, MRT, boat or plane. The first play downloads the city (tens of MB); after that it starts from this device. Needs a browser with WebGL&nbsp;2.</p>
             <p class="gm-keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> drive &middot; <kbd>Space</kbd> drift &middot; <kbd>F</kbd> walk / get in &middot; <kbd>M</kbd> map &middot; <kbd>G</kbd> garage &middot; <kbd>C</kbd> camera &middot; <kbd>R</kbd> journal &middot; <kbd>Shift</kbd>+<kbd>R</kbd> tow to a road &middot; planes: <kbd>G</kbd> &rarr; Airplane, <kbd>T</kbd> takeoff, <kbd>K</kbd> flight controls &middot; the &times; on the left edge exits. Touch controls appear on phones.</p>
           </div>
           <div class="gm-links">
-            <button type="button" class="vw-btn primary" id="gm-play">&#9654; Play full screen</button>
+            <button type="button" class="vw-btn primary gm-play" data-game="game/" data-title="Twin City Ride">&#9654; Play full screen</button>
             <a class="vw-btn" href="game/" target="_blank" rel="noopener">Open in new tab</a>
+          </div>
+        </div>
+
+        <div class="gm-card">
+          <div class="gm-info">
+            <h3>Chronicles of Empire</h3>
+            <p>Lead a country through history on a world map. Start in 1000, 1453, 1805, 1914, 1936 or 1939, and set the difficulty and how warlike the others are.</p>
+            <p>The first play downloads about 8 MB. Saved games stay in this browser on this device. Best on a computer or tablet; the &times; on the left edge exits.</p>
+          </div>
+          <div class="gm-links">
+            <button type="button" class="vw-btn primary gm-play" data-game="chronicles/" data-low data-title="Chronicles of Empire">&#9654; Play full screen</button>
+            <a class="vw-btn" href="chronicles/" target="_blank" rel="noopener">Open in new tab</a>
           </div>
         </div>
 
@@ -6907,10 +6923,10 @@
   window.addEventListener('pagehide', edSaveNow);
 
   // ============ Game tab ============
-  // The game is a separate static build under game/, run in a frame that
-  // covers the whole window (and the screen, where the browser allows it).
-  // Nothing of it loads until the Game tab is opened; Exit removes the frame
-  // to free the GPU and memory.
+  // Each game is a separate static build in its own folder (game/,
+  // chronicles/), run in a frame that covers the whole window (and the screen,
+  // where the browser allows it). Nothing loads until the Game tab is opened;
+  // Exit removes the frame to free the GPU and memory.
   var $gmStage = document.getElementById('gm-stage');
   var $gmFull = document.getElementById('gm-full');
   var gmUrl = basePath + 'game/';
@@ -6952,11 +6968,12 @@
     }).catch(function () {});
   }
 
-  document.getElementById('gm-play').addEventListener('click', function () {
+  function playGame() {
+    $gmStage.classList.toggle('gm-low', this.hasAttribute('data-low'));
     if (!$gmStage.querySelector('iframe')) {
       var f = document.createElement('iframe');
-      f.src = gmUrl;
-      f.title = 'Twin City Ride';
+      f.src = basePath + this.getAttribute('data-game');
+      f.title = this.getAttribute('data-title');
       f.allow = 'fullscreen; gamepad; autoplay; accelerometer; gyroscope';
       f.setAttribute('allowfullscreen', '');
       f.addEventListener('load', gmFocus);
@@ -6967,7 +6984,8 @@
     gmEnterFullscreen();  // must run inside the click; iPhone Safari just keeps the window-sized view
     gmSyncFullBtn();
     gmFocus();
-  });
+  }
+  document.querySelectorAll('.gm-play').forEach(function (b) { b.addEventListener('click', playGame); });
 
   $gmFull.addEventListener('click', gmEnterFullscreen);
 
