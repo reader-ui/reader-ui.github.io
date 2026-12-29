@@ -62,7 +62,7 @@ var GAME_PATH = SCOPE.pathname + 'game/';
 
 // The second game is a single page; its own cache keeps it out of the way
 // when game/ is replaced.
-var CHRONICLES_CACHE = 'reader-chronicles-v1';  // bump when chronicles/ is replaced
+var CHRONICLES_CACHE = 'reader-chronicles-v2';  // bump when chronicles/ is replaced
 var CHRONICLES_PATH = SCOPE.pathname + 'chronicles/';
 
 function isGameFile(url) {
